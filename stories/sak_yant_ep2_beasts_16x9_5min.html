@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EP.2 ยันต์สัตว์อาถรรพ์ (16:9 Widescreen): เสือเผ่น หนุมาน พญานาค สิงห์ — แนวสมจริง ระทึกขวัญ ลึกลับ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Sarabun"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              900: '#7f1d1d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    }
+    .prompt-box::-webkit-scrollbar {
+      height: 6px;
+    }
+    .prompt-box::-webkit-scrollbar-thumb {
+      background-color: rgba(185, 28, 28, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-900 dark:bg-zinc-950 dark:text-zinc-200 transition-colors duration-200 min-h-screen">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-zinc-950/90 border-b border-stone-200 dark:border-zinc-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-red-600/15 text-red-700 dark:text-red-400 border border-red-600/35 font-bold text-sm">
+            EP.2
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-white">
+                ยันต์สัตว์อาถรรพ์: เสือเผ่น หนุมาน พญานาค สิงห์ — แนวสมจริง ระทึกขวัญ ลึกลับ
+              </h1>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded bg-red-600/15 text-red-700 dark:text-red-400 border border-red-600/30">
+                16:9 Widescreen Thriller
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-zinc-400 mt-0.5">
+              30 ฉาก (ฉากละ ~10–12 วินาที) พร้อมบทพากย์ระทึกขวัญ กำกับน้ำเสียง ไกด์ SFX และ Prompt ภาพสมจริง 35mm สำหรับ YouTube 16:9
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Aspect Ratio Toggle (16:9 Default) -->
+        <div class="inline-flex rounded-lg bg-stone-100 dark:bg-zinc-900 p-1 border border-stone-200 dark:border-zinc-800" role="group">
+          <button id="btn-16-9" onclick="setAspectRatio('16:9')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-red-600 text-white shadow-sm">
+            แนวนอน 16:9 (YouTube)
+          </button>
+          <button id="btn-9-16" onclick="setAspectRatio('9:16')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white">
+            แนวตั้ง 9:16 (Reels/Shorts)
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-stone-100 dark:bg-zinc-900 hover:bg-stone-200 dark:hover:bg-zinc-800 border border-stone-200 dark:border-zinc-800 transition-colors" title="สลับโหมดสี">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter & Progress Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 border-t border-stone-200/80 dark:border-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-stone-50/80 dark:bg-zinc-900/60">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs">
+        <button onclick="filterAct('all')" data-act="all" class="act-btn px-3 py-1.5 rounded-full font-medium bg-red-600 text-white whitespace-nowrap">
+          ทั้งหมด (30 ฉาก)
+        </button>
+        <button onclick="filterAct('1')" data-act="1" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 1: ปฐมบทสัตว์อาถรรพ์ (1–4)
+        </button>
+        <button onclick="filterAct('2')" data-act="2" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 2: ยันต์เสือเผ่น & เสือเหลียวหลัง (5–11)
+        </button>
+        <button onclick="filterAct('3')" data-act="3" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 3: หนุมานทหารเอกอมตะ (12–17)
+        </button>
+        <button onclick="filterAct('4')" data-act="4" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 4: พญานาค สิงห์ & ครุฑ (18–24)
+        </button>
+        <button onclick="filterAct('5')" data-act="5" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 5: อาถรรพ์สัตว์คู่กาย & คำเตือน (25–30)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-stone-500 dark:text-zinc-400">ความคืบหน้า:</span>
+          <span id="progress-text" class="font-bold text-red-600 dark:text-red-400">0 / 30 ฉาก</span>
+        </div>
+        <div class="w-24 h-2 bg-stone-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-red-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Production Guide Banner -->
+    <div class="mb-8 rounded-2xl border border-red-600/25 bg-gradient-to-br from-red-50/80 via-white to-stone-50 dark:from-red-950/25 dark:via-zinc-900 dark:to-zinc-950 p-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <h2 class="text-sm font-bold text-red-700 dark:text-red-400 flex items-center gap-2">
+            <span>🎥</span> แนวทางกำกับภาพและเสียง EP.2 (YouTube 16:9 Widescreen — Dark Cinema Thriller)
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-zinc-300 leading-relaxed max-w-4xl">
+            ต่อเนื่องจากคลิปแรกด้วยสไตล์ภาพยนตร์สารคดีระทึกขวัญ 35mm สมจริงจัดเต็มในสัดส่วน <strong>16:9 Widescreen</strong> เน้นแสงเงา Chiaroscuro จากเปลวเทียนและคบเพลิง ผิวหนังและเม็ดเหงื่อสมจริง ควันธูปลอยอ้อยอิ่ง และซาวด์บรรยากาศเข้มข้น (ไม่มีแสง CGI หลอกตา ไม่มีตัวหนังสือในคลิป) พากย์ด้วยเสียงทุ้มลึก Charon โทนเดียวกับ EP.1
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="copyAllNarration()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white border border-zinc-700 transition-colors shadow-sm">
+            <span>🎙️</span> คัดลอกบทพากย์ทั้งหมด (30 ฉาก)
+          </button>
+          <button onclick="copyAllPrompts()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors shadow-sm">
+            <span>📋</span> คัดลอก Prompt ทั้งหมด
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenes Grid -->
+    <div id="scenes-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Cards injected by JS -->
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 shadow-2xl border border-zinc-700 dark:border-zinc-300 text-sm font-medium">
+      <span class="text-red-500">✓</span>
+      <span id="toast-msg">คัดลอกแล้ว</span>
+    </div>
+  </div>
+
+  <script>
+    const scenesData = [
+      // ACT 1: ปฐมบทสัตว์อาถรรพ์ (1-4)
+      {
+        id: 1, act: 1, actName: "องก์ 1: ปฐมบทสัตว์อาถรรพ์", time: "0:00 - 0:10",
+        title: "รอยหมึกที่หายใจได้",
+        voiceCue: "กระซิบทุ้มต่ำ ช้า และชวนขนลุก เปิดปมด้วยคำถาม",
+        narration: "เคยสงสัยไหม... ทำไมแค่เส้นหมึกสีดำรูปสัตว์ป่า ถึงทำให้คนบางคนคำรามออกมาได้ ราวกับมีวิญญาณสิงอยู่ใต้ผิวหนัง?",
+        sfxCue: "Deep sub-bass rumble, slow heavy human breathing, faint distant feline growl echoing in darkness, gentle candle crackle",
+        promptBase: "Cinematic 35mm dark thriller close-up of a muscular Thai man's bare upper back in a pitch-black temple room illuminated only by flickering candlelight, a freshly inked traditional black Sak Yant crouching tiger stretching across his shoulder blades with realistic skin pores, glistening sweat, and faint redness around the ink, the back rising and falling slowly with deep heavy breaths, wisps of incense smoke drifting across the frame, raw chiaroscuro lighting, shallow depth of field, slow creeping push-in camera"
+      },
+      {
+        id: 2, act: 1, actName: "องก์ 1: ปฐมบทสัตว์อาถรรพ์", time: "0:10 - 0:20",
+        title: "คัมภีร์สัตว์อาถรรพ์โบราณ",
+        voiceCue: "ทุ้มลึก จริงจัง ราวกำลังเปิดตำราต้องห้าม",
+        narration: "ในคัมภีร์ไสยเวทโบราณ รอยสักรูปสัตว์ไม่ได้ถูกสร้างมาเพื่อความสวยงาม แต่มันคือการอัญเชิญสัญชาตญาณดิบ มาสถิตบนร่างมนุษย์",
+        sfxCue: "Dry rustling of ancient palm-leaf paper, soft metallic clink of a long iron tattoo rod, eerie low ambient wind",
+        promptBase: "Overhead cinematic 35mm shot of weathered ancient Thai palm-leaf manuscripts and yellowed handmade Khoi paper spread across a dark aged teakwood table, intricate hand-drawn black ink diagrams of a leaping tiger, Hanuman, and sacred Khom script illuminated by a single beeswax candle, a tarnished brass bowl of black soot ink and a long sharpened steel Khem Sak rod resting beside the scroll, drifting incense smoke, moody dark documentary cinematography, slow lateral pan"
+      },
+      {
+        id: 3, act: 1, actName: "องก์ 1: ปฐมบทสัตว์อาถรรพ์", time: "0:20 - 0:30",
+        title: "ป่าลึกและความกลัวของคนโบราณ",
+        voiceCue: "ลึกลับ เย็นเยือก พาผู้ชมย้อนกลับไปสู่อดีต",
+        narration: "ในยุคที่ป่าดงดิบเต็มไปด้วยอสรพิษ เสือโคร่ง และคมศาสตราวุธ บรรพบุรุษเชื่อว่าวิธีเอาชนะความกลัว คือการหลอมรวมพลังของสัตว์ร้ายไว้กับตัว",
+        sfxCue: "Dense nocturnal Thai jungle ambience, distant cicadas, rustling leaves in cold mist, low ominous bamboo flute drone",
+        promptBase: "Atmospheric 35mm widescreen shot gliding slowly through a dense misty ancient Thai jungle at twilight, towering banyan trees with hanging aerial roots and thick dark bamboo, shafts of cold silver moonlight cutting through low-lying fog on the forest floor, deep shadows hiding unseen movement, eerie thriller cinematography, natural film grain, slow haunting dolly forward"
+      },
+      {
+        id: 4, act: 1, actName: "องก์ 1: ปฐมบทสัตว์อาถรรพ์", time: "0:30 - 0:40",
+        title: "พิธีหนุนธาตุปลุกวิญญาณ",
+        voiceCue: "ขรึมขลัง เน้นคำว่า หนุนธาตุ และ เรียกอาการสามสิบสอง",
+        narration: "ครูบาอาจารย์จึงไม่เพียงลงเข็ม แต่ต้องบริกรรมคาถาหนุนธาตุ เรียกอาการสามสิบสอง เพื่อปลุกรอยหมึกให้ตื่นขึ้นเป็นสัตว์คู่กาย",
+        sfxCue: "Low hushed rhythmic Pali whispering in the distance, faint temple chime, steady crackle of melting wax",
+        promptBase: "Medium widescreen 35mm shot of an elderly Thai Sak Yant master in white traditional robes sitting in deep meditation inside a shadowy wooden pavilion at night, his weathered hands resting on an ancient iron tattoo rod, eyes closed, lips moving silently in prayer, surrounded by dozens of flickering beeswax candles and thick curling white incense smoke, dramatic chiaroscuro rim lighting on his lined face, quiet solemn thriller mood"
+      },
+
+      // ACT 2: ยันต์เสือเผ่น & เสือเหลียวหลัง (5-11)
+      {
+        id: 5, act: 2, actName: "องก์ 2: ยันต์เสือเผ่น & เสือเหลียวหลัง", time: "0:40 - 0:50",
+        title: "เจ้าป่าในเงามืด",
+        voiceCue: "หนักแน่น ดุดัน สร้างแรงกดดัน",
+        narration: "และสัตว์อาถรรพ์ที่ทรงอำนาจที่สุดในตำนานสักยันต์ไทย คงหนีไม่พ้น ราชาแห่งพงไพร... พญาเสือโคร่ง",
+        sfxCue: "Soft paws crushing dry twigs, deep chesty tiger rumble reverberating through dark forest, tense low string swell",
+        promptBase: "Cinematic 35mm dark wildlife shot of a real majestic Bengal tiger stalking silently out of dense misty Thai jungle foliage at night, pale moonlight and warm distant firelight catching its intense amber eyes and dark stripes, slow deliberate stride through tall damp grass, tense predatory stillness, raw photorealistic dark cinema grading, slow tracking shot"
+      },
+      {
+        id: 6, act: 2, actName: "องก์ 2: ยันต์เสือเผ่น & เสือเหลียวหลัง", time: "0:50 - 1:00",
+        title: "คมเข็มแห่งยันต์เสือเผ่น",
+        voiceCue: "กระชับ ตึงเครียด ตามจังหวะเข็มแทงผิว",
+        narration: "ยันต์เสือเผ่น คือสัญลักษณ์ของการกระโจนเข้าใส่ศัตรูโดยไม่หวั่นเกรง ทุกฝีเข็มที่แทงลงกลางอก คือการปลุกตบะเดชะให้ศัตรูครั่นคร้าม",
+        sfxCue: "Rhythmic sharp metallic tapping of iron Khem Sak piercing taut skin, tense heartbeat pulse underneath",
+        promptBase: "Extreme macro 35mm close-up of a traditional sharpened steel Khem Sak needle rapidly and precisely tapping black ink into the chest skin of a Thai man, forming the fierce bared fangs and claws of a traditional leaping tiger Sak Yant, tiny beads of sweat and faint crimson droplets on realistic skin texture, warm flickering oil-lamp light cutting through deep shadows, visceral documentary realism"
+      },
+      {
+        id: 7, act: 2, actName: "องก์ 2: ยันต์เสือเผ่น & เสือเหลียวหลัง", time: "1:00 - 1:10",
+        title: "อำนาจในสมรภูมิโบราณ",
+        voiceCue: "ทรงพลัง น่าเกรงขาม",
+        narration: "คนโบราณเชื่อว่า ขุนศึกที่มีเสือเผ่นติดกาย เพียงจ้องตา ศัตรูก็แทบหมดกำลังใจต่อสู้ เพราะแรงข่มจากอำนาจพญาเสือ",
+        sfxCue: "Crackling wooden torches in night wind, distant war drums beating slowly, subtle metallic sword hilt creak",
+        promptBase: "Historical 35mm cinematic widescreen dramatization of an ancient Siamese warrior commander standing in a torchlit forest encampment at night, bare weathered chest bearing a faded hand-inked leaping tiger Sak Yant, holding a traditional curved Dha sword, soldiers in dark indigo cloth standing silently behind him in drifting campfire smoke and sparks, moody firelight chiaroscuro, epic dark thriller tone"
+      },
+      {
+        id: 8, act: 2, actName: "องก์ 2: ยันต์เสือเผ่น & เสือเหลียวหลัง", time: "1:10 - 1:20",
+        title: "เสือเหลียวหลัง: คมเขี้ยวและมนต์สะกด",
+        voiceCue: "ช้าลง นุ่มลึกแต่แฝงความลึกลับ",
+        narration: "แต่หากเป็น ยันต์เสือเหลียวหลัง พลังจะเปลี่ยนไปอย่างน่าพิศวง ทั้งดุดันระวังภัยจากด้านหลัง และแฝงเสน่ห์เมตตาจนผู้คนต้องหันมามอง",
+        sfxCue: "Soft eerie night wind, faint haunting Thai stringed instrument pluck, quiet crackling lantern",
+        promptBase: "Cinematic 35mm over-the-shoulder close-up of a Thai man's bare shoulder blade in a dimly lit traditional wooden room, revealing an intricate hand-poked Sak Yant of a tiger looking back over its shoulder surrounded by ancient Khom script, warm amber lantern light grazing his skin and casting deep moody shadows, slow subtle camera arc around the shoulder"
+      },
+      {
+        id: 9, act: 2, actName: "องก์ 2: ยันต์เสือเผ่น & เสือเหลียวหลัง", time: "1:20 - 1:30",
+        title: "ยันต์เสือคู่: แรงต้านไร้ขีดจำกัด",
+        voiceCue: "เข้มข้น กดดัน ราวพลังกำลังปะทุ",
+        narration: "ส่วนผู้ที่ต้องเผชิญอันตรายรอบด้าน มักเลือกสัก ยันต์เสือคู่ ที่เชื่อกันว่าช่วยหนุนดวงไม่ให้ตกต่ำ และคุ้มครองจากคมอาวุธในยามคับขัน",
+        sfxCue: "Low resonant bass pulse, distant rolling thunder, faint sizzling incense embers",
+        promptBase: "Dramatic 35mm widescreen rear shot of a lean Thai man sitting motionless in a dark temple hall, symmetrical twin crouching tigers Sak Yant inked boldly across his upper back, sweat catching warm rim light from low floor candles, swirling incense haze filling the shadowy wooden pillars behind him, intense dark cinema atmosphere"
+      },
+      {
+        id: 10, act: 2, actName: "องก์ 2: ยันต์เสือเผ่น & เสือเหลียวหลัง", time: "1:30 - 1:40",
+        title: "ลมปราณปลุกเสือ",
+        voiceCue: "กระซิบหนักแน่น จังหวะหยุดก่อนเป่าคาถา",
+        narration: "วินาทีที่อาจารย์กดมือลงบนแผ่นหลัง แล้วเป่าคาถาปิดท้าย... ว่ากันว่าความร้อนจะแล่นพล่านไปทั่วร่าง ราวกับเสือเพิ่งลืมตาตื่น",
+        sfxCue: "Deep exhaled breath blowing over skin, sudden whoosh of rising incense smoke, sharp low cinematic boom",
+        promptBase: "Cinematic 35mm medium close-up in dark candlelit chiaroscuro, the weathered hand of an elderly Sak Yant master pressing gently onto a freshly inked tiger tattoo on a disciple's back, the master leaning close and exhaling a sacred breath as thick white incense smoke swirls dramatically across the skin, raw realistic texture, intense spiritual suspense"
+      },
+      {
+        id: 11, act: 2, actName: "องก์ 2: ยันต์เสือเผ่น & เสือเหลียวหลัง", time: "1:40 - 1:50",
+        title: "สัญชาตญาณที่เริ่มสั่นไหว",
+        voiceCue: "ตึงเครียด เร็วขึ้นเล็กน้อย ทิ้งค้างความลุ้นระทึก",
+        narration: "นิ้วมือที่เริ่มเกร็งงอ ลมหายใจที่หนักและถี่ขึ้น... นี่คือจุดเริ่มต้นของพลังเสือ ที่ผู้ครอบครองต้องควบคุมจิตใจให้ได้",
+        sfxCue: "Tense trembling breath, knuckles creaking softly, distant rhythmic temple chanting growing louder, ominous heartbeat",
+        promptBase: "Tense 35mm close-up of a bare-chested Thai disciple sitting cross-legged on a dark wooden temple floor at night, his jaw tightly clenched, veins visible on his forearms as his fingers slowly curl tightly like claws against his knees, flickering torchlight dancing across his sweat-drenched face in deep shadow, gripping psychological thriller atmosphere"
+      },
+
+      // ACT 3: หนุมานทหารเอกอมตะ (12-17)
+      {
+        id: 12, act: 3, actName: "องก์ 3: หนุมานทหารเอกอมตะ", time: "1:50 - 2:00",
+        title: "จิตรกรรมแห่งทหารเอกอมตะ",
+        voiceCue: "ขรึมขลัง เปลี่ยนอารมณ์เข้าสู่ตำนานนักรบ",
+        narration: "หากเสือคือราชาแห่งอำนาจ... ยันต์หนุมาน ก็คือจิตวิญญาณแห่งนักรบผู้ไม่รู้จักคำว่าพ่ายแพ้ และไม่มีวันตาย",
+        sfxCue: "Crackling flame illuminating stone, deep resonant temple gong fading slowly, eerie silence",
+        promptBase: "Cinematic 35mm tracking shot of a flickering torch illuminating an ancient cracked Thai temple mural on a dark weathered wall, showing the legendary white warrior monkey Hanuman leaping fiercely into battle with faded ochre and peeling gold leaf, cobwebs and dust motes drifting in the warm firelight, mysterious dark documentary mood"
+      },
+      {
+        id: 13, act: 3, actName: "องก์ 3: หนุมานทหารเอกอมตะ", time: "2:00 - 2:10",
+        title: "หนุมานเชิญธง: ชัยชนะเหนือสมรภูมิ",
+        voiceCue: "หนักแน่น มีพลัง เด็ดขาด",
+        narration: "ยันต์หนุมานเชิญธง เปรียบดั่งแม่ทัพหน้าผู้บุกทะลวงทุกอุปสรรค ทั้งแคล้วคลาด คงกระพัน และนำพาชัยชนะกลับมาเสมอ",
+        sfxCue: "Crisp rhythmic needle tapping, subtle metallic ring of ancient weapons echoing softly in the distance",
+        promptBase: "Macro 35mm shot of traditional hand-poked Sak Yant tattooing on a man's upper back in dim warm candlelight, revealing the detailed silhouette of Hanuman holding a fluttering victory banner surrounded by tight ancient Khom lettering, realistic ink-stained skin and fine beads of perspiration, dark cinematic depth of field"
+      },
+      {
+        id: 14, act: 3, actName: "องก์ 3: หนุมานทหารเอกอมตะ", time: "2:10 - 2:20",
+        title: "ต้องลมพัดก็ฟื้นคืนชีพ",
+        voiceCue: "เร้าใจ ระทึกขวัญ เน้นตำนานความเป็นอมตะ",
+        narration: "ตามตำนาน หนุมานคือบุตรแห่งพระพาย ต่อให้ล้มลงกลางสมรภูมิ เพียงสายลมพัดผ่าน ร่างนั้นก็จะลุกขึ้นสู้ใหม่ได้อีกครั้ง",
+        sfxCue: "Howling wind sweeping through embers, distant clash of ancient blades, rising low percussion",
+        promptBase: "Historical 35mm widescreen battle dramatization at dusk, an ancient Siamese warrior covered in ash and sweat rising slowly from his knees amidst swirling battlefield smoke and floating glowing embers, faded Hanuman Sak Yant visible across his bare back as a strong wind whips the dark mist around him, raw gritty realism, dramatic chiaroscuro"
+      },
+      {
+        id: 15, act: 3, actName: "องก์ 3: หนุมานทหารเอกอมตะ", time: "2:20 - 2:30",
+        title: "หนุมานคลุกฝุ่น: พลิกวิกฤตเป็นโอกาส",
+        voiceCue: "ทุ้มต่ำ เฉียบคม แฝงความลึกลับ",
+        narration: "ส่วน ยันต์หนุมานคลุกฝุ่น คือวิชาสายลุยของคนสู้ชีวิต เชื่อว่าต่อให้ตกอยู่ในวงล้อมศัตรู ก็จะพลิกสถานการณ์เอาตัวรอดได้อย่างน่าอัศจรรย์",
+        sfxCue: "Gritty wind blowing fine dust, low tense cello drone, subtle heartbeat",
+        promptBase: "Cinematic 35mm close-up of a weathered Thai man's forearm resting on a dark rustic wooden table, displaying a healed black ink Sak Yant of Hanuman crouched in battle stance, fine dust particles floating in a narrow beam of dim afternoon light cutting into a shadowy room, raw photorealistic skin texture"
+      },
+      {
+        id: 16, act: 3, actName: "องก์ 3: หนุมานทหารเอกอมตะ", time: "2:30 - 2:40",
+        title: "จิตวิญญาณนักสู้ในเงามืด",
+        voiceCue: "นิ่ง ลึก และทรงพลัง",
+        narration: "นั่นจึงเป็นเหตุผลที่นักมวยคาดเชือก ทหาร และผู้ที่ต้องเดินบนเส้นด้ายแห่งความเสี่ยง ต่างศรัทธาในอานุภาพของหนุมานไม่เสื่อมคลาย",
+        sfxCue: "Tight cotton hand-wraps being pulled taut, rhythmic slow exhales, faint wooden floorboard creak",
+        promptBase: "Cinematic 35mm widescreen shot inside a shadowy old wooden Muay Thai gym before dawn, a lean Thai fighter seen from behind wrapping coarse hemp ropes around his fists, an intricate traditional Hanuman Sak Yant clearly visible across his muscular sweat-sheened back, a single shaft of cold blue dawn light cutting through swirling chalk dust, raw atmospheric realism"
+      },
+      {
+        id: 17, act: 3, actName: "องก์ 3: หนุมานทหารเอกอมตะ", time: "2:40 - 2:50",
+        title: "ดวงตาที่ไร้ความหวาดกลัว",
+        voiceCue: "กดดัน เข้มข้น ชวนขนลุก",
+        narration: "แต่ครูบาอาจารย์มักเตือนเสมอว่า หนุมานมีฤทธิ์ร้อนแรงและซุกซน หากใจคนสักไม่นิ่งพอ พลังนั้นอาจพลิกให้กลายเป็นความมุทะลุได้",
+        sfxCue: "Sharp metallic chime, heavy restless breathing, deep ominous rumble",
+        promptBase: "Intense 35mm close-up of a Thai practitioner's face half-submerged in dark shadow inside a candlelit temple, fierce wide eyes reflecting a flickering flame, beads of sweat rolling down his temple, incense smoke drifting past his gaze, moody psychological thriller lighting"
+      },
+
+      // ACT 4: พญานาค สิงห์ & ครุฑ (18-24)
+      {
+        id: 18, act: 4, actName: "องก์ 4: พญานาค สิงห์ & ครุฑ", time: "2:50 - 3:00",
+        title: "ลำน้ำมืดและตำนานพญานาค",
+        voiceCue: "เย็นเยือก นุ่มลึก ราวสายน้ำยามค่ำคืน",
+        narration: "จากพงไพรและสมรภูมิ ลึกลงไปใต้สายน้ำอันมืดมิด คืออาณาจักรของสัตว์ศักดิ์สิทธิ์อีกหนึ่งตน... พญานาคราช",
+        sfxCue: "Slow dark river water lapping against reeds, eerie nocturnal mist wind, deep resonant water-like ambient drone",
+        promptBase: "Haunting 35mm widescreen shot of the dark Mekong river at night shrouded in thick low-lying silver fog, slow black water ripples reflecting faint pale moonlight, silhouetted ancient riverside trees along the misty bank, eerie tranquil mystery, dark documentary cinematography, slow gliding camera over the water"
+      },
+      {
+        id: 19, act: 4, actName: "องก์ 4: พญานาค สิงห์ & ครุฑ", time: "3:00 - 3:10",
+        title: "ยันต์พญานาค: ขุมทรัพย์และพิษสง",
+        voiceCue: "ลึกลับ เยือกเย็น เน้นคำว่า โชคลาภ และ แรงอาฆาต",
+        narration: "ยันต์พญานาค โดดเด่นเรื่องโชคลาภ เมตตา และเสน่ห์ดึงดูดใจ แต่ขณะเดียวกันก็มีพิษสงร้ายกาจ พร้อมปกป้องผู้ศรัทธาจากภัยที่มองไม่เห็น",
+        sfxCue: "Soft slithering whisper of incense smoke, quiet dripping water in a dark chamber, low mysterious chime",
+        promptBase: "Cinematic 35mm close-up gliding slowly along a Thai man's bare spine and shoulder in warm flickering candlelight, showing an intricate serpentine traditional black ink Sak Yant of a coiled Naga with detailed scales and ancient Khom script, natural skin texture glistening softly, deep chiaroscuro shadows"
+      },
+      {
+        id: 20, act: 4, actName: "องก์ 4: พญานาค สิงห์ & ครุฑ", time: "3:10 - 3:20",
+        title: "ราชสีห์ผู้เฝ้าประตูอาราม",
+        voiceCue: "สง่างาม ทุ้มหนัก น่าเกรงขาม",
+        narration: "ถัดมาคือ ยันต์ราชสีห์ หรือ สิงห์ สัตว์หิมพานต์ผู้เป็นเจ้าแห่งสรรพสัตว์ ตัวแทนของผู้นำและบารมีที่ไม่มีใครกล้าท้าทาย",
+        sfxCue: "Soft rain falling on ancient stone, distant low rumble of thunder, solemn temple bell",
+        promptBase: "Moody 35mm widescreen shot of a weathered moss-covered ancient stone Singha lion guardian statue flanking the dark entrance of a centuries-old Thai temple in gentle night rain and mist, warm faint temple lantern glow in the background, slow dramatic push-in toward the fierce carved stone jaws, dark atmospheric realism"
+      },
+      {
+        id: 21, act: 4, actName: "องก์ 4: พญานาค สิงห์ & ครุฑ", time: "3:20 - 3:30",
+        title: "ตบะเดชะแห่งยันต์สิงห์",
+        voiceCue: "นิ่ง ลึก มั่นคง ราวคำประกาศิต",
+        narration: "ผู้ที่สักยันต์สิงห์ เชื่อกันว่าจะได้รับแรงหนุนด้านอำนาจวาสนา การปกครองคน และแคล้วคลาดจากคำครหาหรือศัตรูที่คิดหักหลัง",
+        sfxCue: "Steady deliberate iron needle taps, low resonant brass hum, quiet crackling candle",
+        promptBase: "Detailed 35mm macro shot of a traditional steel Khem Sak needle finishing the regal curved mane of a classical Thai Singha Sak Yant across a broad bare back, dark black soot ink glistening under warm directional candlelight, natural skin pores and sweat, solemn chiaroscuro documentary style"
+      },
+      {
+        id: 22, act: 4, actName: "องก์ 4: พญานาค สิงห์ & ครุฑ", time: "3:30 - 3:40",
+        title: "พญาครุฑเหนือฟ้าพายุ",
+        voiceCue: "ยิ่งใหญ่ ทรงพลัง ชวนขนลุก",
+        narration: "และเหนือท้องฟ้าอันปั่นป่วน คือจ้าวแห่งเวหา... พญาครุฑ สัญลักษณ์แห่งอำนาจสูงสุดที่แม้แต่คุณไสยและอาถรรพ์ยังต้องสยบ",
+        sfxCue: "Distant rolling storm thunder, strong wind rushing past wooden temple eaves, dramatic low orchestral swell",
+        promptBase: "Dramatic low-angle 35mm widescreen shot looking up at an ancient weathered dark teakwood Thai temple gable carved with a fierce spreading-wing Garuda silhouette against a turbulent stormy twilight sky, dark storm clouds moving swiftly with a faint distant lightning flash illuminating the carved edges, gothic dark cinema atmosphere"
+      },
+      {
+        id: 23, act: 4, actName: "องก์ 4: พญานาค สิงห์ & ครุฑ", time: "3:40 - 3:50",
+        title: "ยันต์พญาครุฑ: ล้างอาถรรพ์ไร้ผู้ต้าน",
+        voiceCue: "เด็ดขาด ทรงอำนาจ",
+        narration: "ยันต์พญาครุฑ เชื่อว่ามีอานุภาพล้างอาถรรพ์ ปัดเป่าสิ่งอัปมงคล และเสริมบารมีให้ผู้ครอบครองยืนหยัดเหนืออุปสรรคทั้งปวง",
+        sfxCue: "Deep resonant bass hit, faint wind chime in darkness, steady breathing",
+        promptBase: "Cinematic 35mm medium close-up of a Thai man's bare chest in moody chiaroscuro candlelight, revealing a bold traditional black ink Sak Yant of a Garuda with outstretched wings and sacred Khom script, wisps of incense smoke rising across the foreground, photorealistic skin texture, dark thriller color grading"
+      },
+      {
+        id: 24, act: 4, actName: "องก์ 4: พญานาค สิงห์ & ครุฑ", time: "3:50 - 4:00",
+        title: "สัตว์แต่ละตน เลือกเจ้าของของมันเอง",
+        voiceCue: "ช้า ลึกลับ ชวนให้ผู้ชมคิดตาม",
+        narration: "เสือ หนุมาน พญานาค สิงห์ และครุฑ... ครูบาอาจารย์กล่าวว่า ไม่ใช่คนเลือกยันต์ แต่บางครั้ง จิตและชะตาของคนต่างหาก ที่เรียกหาสัตว์เหล่านั้น",
+        sfxCue: "Eerie quiet room tone, gentle flicker of multiple candle flames, faint whispered chanting",
+        promptBase: "Slow 35mm widescreen dolly shot gliding across a shadowy wooden altar table inside an old Thai temple, displaying aged hand-sketched yantra cloths and ancient palm-leaf drawings of a Tiger, Hanuman, Naga, and Singha beside brass offering bowls, marigold garlands, and flickering beeswax candles, thick atmospheric haze"
+      },
+
+      // ACT 5: อาถรรพ์สัตว์คู่กาย & คำเตือน (25-30)
+      {
+        id: 25, act: 5, actName: "องก์ 5: อาถรรพ์สัตว์คู่กาย & คำเตือน", time: "4:00 - 4:10",
+        title: "ค่ำคืนแห่งพิธีไหว้ครู",
+        voiceCue: "ตึงเครียดขึ้น พาเข้าสู่จุดไคลแมกซ์",
+        narration: "และเมื่อถึงคืนพิธีไหว้ครู เสียงสวดมนต์ที่กึกก้องไปทั่วอาราม มักปลุกสัตว์อาถรรพ์ที่หลับใหลอยู่บนแผ่นหลังให้ตื่นขึ้นมาอีกครั้ง",
+        sfxCue: "Chorus of deep rhythmic Pali chanting echoing across a temple courtyard, dense incense smoke ambience, building low drumbeat",
+        promptBase: "Atmospheric 35mm widescreen shot inside a crowded candlelit ancient Thai temple courtyard at night during Wai Kru ceremony, rows of bare-backed disciples sitting cross-legged in thick swirling incense smoke, countless traditional black ink animal Sak Yants visible across their backs, swaying gently in unison under flickering torchlight, cinematic documentary thriller"
+      },
+      {
+        id: 26, act: 5, actName: "องก์ 5: อาถรรพ์สัตว์คู่กาย & คำเตือน", time: "4:10 - 4:20",
+        title: "วินาทีที่ 'ของขึ้น'",
+        voiceCue: "ระทึกขวัญ กดดัน สูงสุดของเรื่อง",
+        narration: "บางคนกระโจนหมอบต่ำดั่งเสือ บางคนร่ายรำดุดันดั่งหนุมาน... ปรากฏการณ์ของขึ้น ที่ยังไม่มีคำอธิบายใดลบล้างความลึกลับนี้ได้",
+        sfxCue: "Sudden sharp intake of breath, frantic shuffling on wooden floor, urgent hushed voices, tense booming heartbeat",
+        promptBase: "Gripping 35mm documentary-style thriller shot in a dimly lit temple hall at night, a bare-backed Thai disciple with a tiger Sak Yant crouching low in an intense trance state, trembling limbs and wild focused expression while two calm temple attendants gently hold his shoulders in thick incense smoke and flickering candlelight, handheld cinematic realism"
+      },
+      {
+        id: 27, act: 5, actName: "องก์ 5: อาถรรพ์สัตว์คู่กาย & คำเตือน", time: "4:20 - 4:30",
+        title: "หัตถ์ครูผู้สยบสัตว์ร้าย",
+        voiceCue: "ผ่อนจังหวะลง นิ่ง สงบ และทรงอำนาจ",
+        narration: "จนกว่ามือของครูบาอาจารย์จะแตะลงกลางกระหม่อม พร้อมบทสวดแผ่เมตตา สัตว์ร้ายในจิตใต้สำนึกจึงค่อยๆ สงบลง",
+        sfxCue: "Sudden drop to quiet stillness, soft calm whispered blessing, gentle exhaled breath, faint temple bell",
+        promptBase: "Cinematic 35mm medium shot in soft dark chiaroscuro, the elderly white-robed Sak Yant master leaning forward calmly and placing his weathered hand gently atop the bowed head of the exhausted disciple, whispering a quiet blessing as the disciple's shoulders slowly relax, golden candlelight illuminating the peaceful contrast amidst swirling smoke"
+      },
+      {
+        id: 28, act: 5, actName: "องก์ 5: อาถรรพ์สัตว์คู่กาย & คำเตือน", time: "4:30 - 4:40",
+        title: "ข้อห้ามที่ห้ามลืมเลือน",
+        voiceCue: "จริงจัง เยือกเย็น เหมือนคำเตือนสุดท้าย",
+        narration: "แต่จำไว้ให้ดี... ยันต์สัตว์อาถรรพ์ทุกชนิดมีข้อห้าม หากผู้สักผิดศีล เนรคุณบุพการี หรือหลงระเริงในอำนาจ พลังทั้งหมดจะเสื่อมสลายในพริบตา",
+        sfxCue: "Lonely cold draft blowing across a flame, tense low piano note, eerie fading resonance",
+        promptBase: "Minimalist 35mm dark thriller close-up of a single beeswax candle flame flickering violently in a cold draft inside a silent pitch-black wooden temple, melted wax dripping down the aged brass holder, dark shadows expanding and contracting across ancient temple pillars, ominous symbolic tension"
+      },
+      {
+        id: 29, act: 5, actName: "องก์ 5: อาถรรพ์สัตว์คู่กาย & คำเตือน", time: "4:40 - 4:50",
+        title: "ตำนานที่เดินอยู่ในโลกยุคใหม่",
+        voiceCue: "ทุ้มลึก กังวาน เชื่อมโยงอดีตกับปัจจุบัน",
+        narration: "ทุกวันนี้ แม้ยุคสมัยจะเปลี่ยนไปสู่เมืองใหญ่ที่เต็มไปด้วยแสงสี แต่สัตว์อาถรรพ์เหล่านี้ยังคงซ่อนตัวเงียบๆ อยู่ใต้เสื้อผ้าของผู้คนนับล้าน",
+        sfxCue: "Soft rain tapping on glass, distant muted Bangkok city hum blended with a faint traditional Thai chime",
+        promptBase: "Cinematic 35mm widescreen shot of a modern Thai man standing silently by a rain-streaked glass window at night overlooking blurred neon lights of Bangkok far below, his bare back turned toward the camera revealing a healed intricate Sak Yant tiger and Hanuman inked across his skin, moody blue city light meeting warm room shadow, neo-noir thriller aesthetic"
+      },
+      {
+        id: 30, act: 5, actName: "องก์ 5: อาถรรพ์สัตว์อาถรรพ์ & คำเตือน", time: "4:50 - 5:00",
+        title: "คำถามสุดท้ายก่อนเข็มลงผิว",
+        voiceCue: "กระซิบทุ้มลึก ทิ้งท้ายชวนติดตามตอนต่อไป",
+        narration: "แล้วคุณล่ะ... หากต้องเลือกสัตว์อาถรรพ์หนึ่งตนมาสถิตอยู่บนร่างกาย คุณจะเลือกตัวไหน? คอมเมนต์บอกเรา และกดติดตามไว้ เพราะตอนหน้า เราจะเปิดตำนานข้อห้ามและอาถรรพ์ของเสื่อม",
+        sfxCue: "Single droplet of ink falling into brass bowl, deep final sub-bass hit, candle flame blown out into echoing silence",
+        promptBase: "Haunting final 35mm macro widescreen shot in near-total darkness, the sharp gleaming tip of a traditional iron Khem Sak tattoo rod dipping slowly into a dark brass bowl of black soot ink, lifting up with a single glistening black droplet trembling at the point while a distant candle flame flickers out behind it, fading naturally into deep shadow"
+      }
+    ];
+
+    let currentAspect = '16:9';
+    let currentActFilter = 'all';
+    const STORAGE_KEY = 'sak_yant_ep2_beasts_completed_scenes';
+    let completedScenes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function getFormattedPrompt(scene) {
+      const framingSuffix = currentAspect === '16:9'
+        ? 'Cinematic 16:9 widescreen framing, photorealistic 35mm film grain, raw chiaroscuro realism, dark suspenseful thriller atmosphere.'
+        : 'Vertical 9:16 framing, photorealistic 35mm film grain, raw chiaroscuro realism, dark suspenseful thriller atmosphere.';
+      return `${scene.promptBase}. ${framingSuffix} Sound design: ${scene.sfxCue}. No dialogue, no narration, no spoken voice, no on-screen text, no subtitles, no watermarks.`;
+    }
+
+    function renderScenes() {
+      const container = document.getElementById('scenes-container');
+      container.innerHTML = '';
+
+      const filtered = currentActFilter === 'all'
+        ? scenesData
+        : scenesData.filter(s => String(s.act) === currentActFilter);
+
+      filtered.forEach(scene => {
+        const isDone = !!completedScenes[scene.id];
+        const fullPrompt = getFormattedPrompt(scene);
+
+        const card = document.createElement('article');
+        card.className = `rounded-2xl border transition-all duration-200 p-5 flex flex-col justify-between shadow-sm ${
+          isDone
+            ? 'bg-emerald-50/40 dark:bg-emerald-950/15 border-emerald-500/40'
+            : 'bg-white dark:bg-zinc-900/90 border-stone-200 dark:border-zinc-800 hover:border-red-500/40'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-red-600/15 text-red-700 dark:text-red-400 border border-red-600/30">
+                    ฉากที่ ${scene.id}
+                  </span>
+                  <span class="text-xs font-mono text-stone-500 dark:text-zinc-400">${scene.time}</span>
+                  <span class="text-[11px] text-stone-400 dark:text-zinc-500">• ${scene.actName}</span>
+                </div>
+                <h3 class="text-base font-bold text-stone-900 dark:text-white">${scene.title}</h3>
+              </div>
+              <button onclick="toggleDone(${scene.id})" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                isDone
+                  ? 'bg-emerald-600 text-white border-emerald-600'
+                  : 'bg-stone-100 dark:bg-zinc-800 text-stone-600 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-emerald-500'
+              }">
+                ${isDone ? '✓ เสร็จแล้ว' : 'ทำเครื่องหมายเสร็จ'}
+              </button>
+            </div>
+
+            <!-- Thai Narration -->
+            <div class="mb-3 p-3.5 rounded-xl bg-stone-50 dark:bg-zinc-950/80 border border-stone-200/80 dark:border-zinc-800">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-red-700 dark:text-red-400">🎙️ บทพากย์ไทย (Charon Thriller Voice)</span>
+                <span class="text-[11px] text-stone-500 dark:text-zinc-400 italic">${scene.voiceCue}</span>
+              </div>
+              <p class="text-sm text-stone-800 dark:text-zinc-100 leading-relaxed font-medium">"${scene.narration}"</p>
+            </div>
+
+            <!-- SFX Cue -->
+            <div class="mb-3 px-3 py-2 rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-300">
+              <span class="font-semibold">🔊 SFX / บรรยากาศ:</span> ${scene.sfxCue}
+            </div>
+
+            <!-- Video Prompt -->
+            <div class="mb-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold text-stone-500 dark:text-zinc-400">
+                  🎬 Video Prompt (${currentAspect} Photorealistic Thriller)
+                </span>
+              </div>
+              <div class="prompt-box p-3 rounded-lg bg-zinc-900 text-zinc-200 dark:bg-black border border-zinc-800 font-mono text-xs leading-relaxed select-all">
+                ${fullPrompt}
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/80 dark:border-zinc-800/80">
+            <button onclick="copyPrompt(${scene.id})" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-red-600 dark:bg-zinc-800 dark:hover:bg-red-600 text-white font-medium text-xs transition-colors">
+              <span>📋</span> คัดลอก Prompt ฉากที่ ${scene.id}
+            </button>
+            <button onclick="copyFullScene(${scene.id})" class="px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-zinc-800/60 dark:hover:bg-zinc-700 text-stone-700 dark:text-zinc-300 text-xs font-medium transition-colors" title="คัดลอกทั้งบทพากย์ โทนเสียง SFX และ Prompt">
+              คัดลอกทั้งฉาก
+            </button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function setAspectRatio(ratio) {
+      currentAspect = ratio;
+      const btn9 = document.getElementById('btn-9-16');
+      const btn16 = document.getElementById('btn-16-9');
+
+      if (ratio === '9:16') {
+        btn9.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-red-600 text-white shadow-sm";
+        btn16.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white";
+      } else {
+        btn16.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-red-600 text-white shadow-sm";
+        btn9.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white";
+      }
+
+      renderScenes();
+      showToast(`เปลี่ยนสัดส่วนภาพเป็น ${ratio} แล้ว`);
+    }
+
+    function filterAct(act) {
+      currentActFilter = act;
+      document.querySelectorAll('.act-btn').forEach(btn => {
+        if (btn.dataset.act === act) {
+          btn.className = "act-btn px-3 py-1.5 rounded-full font-medium bg-red-600 text-white whitespace-nowrap";
+        } else {
+          btn.className = "act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap";
+        }
+      });
+      renderScenes();
+    }
+
+    function toggleDone(id) {
+      if (completedScenes[id]) {
+        delete completedScenes[id];
+      } else {
+        completedScenes[id] = true;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completedScenes));
+      renderScenes();
+    }
+
+    function updateProgress() {
+      const doneCount = Object.keys(completedScenes).length;
+      const total = scenesData.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('progress-text').innerText = `${doneCount} / ${total} ฉาก`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากด Ctrl+C');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyPrompt(id) {
+      const scene = scenesData.find(s => s.id === id);
+      if (!scene) return;
+      copyText(getFormattedPrompt(scene), `คัดลอก Prompt ฉากที่ ${id} (${currentAspect}) แล้ว`);
+    }
+
+    function copyFullScene(id) {
+      const scene = scenesData.find(s => s.id === id);
+      if (!scene) return;
+      const text = `ฉากที่ ${scene.id} (${scene.time}) - ${scene.title}
+โทนเสียง: ${scene.voiceCue}
+บทพากย์: "${scene.narration}"
+SFX: ${scene.sfxCue}
+Prompt (${currentAspect}): ${getFormattedPrompt(scene)}`;
+      copyText(text, `คัดลอกข้อมูลฉากที่ ${id} ครบชุดแล้ว`);
+    }
+
+    function copyAllNarration() {
+      const text = scenesData.map(s => {
+        return `[ฉากที่ ${s.id} | ${s.time} | ${s.voiceCue}]
+${s.narration}`;
+      }).join('\n\n');
+      copyText(text, 'คัดลอกบทพากย์ล้วนครบทั้ง 30 ฉาก (EP.2) แล้ว');
+    }
+
+    function copyAllPrompts() {
+      const allText = scenesData.map(s => {
+        return `=== ฉากที่ ${s.id} (${s.time}) : ${s.title} ===
+โทนเสียง: ${s.voiceCue}
+บทพากย์ไทย: "${s.narration}"
+SFX: ${s.sfxCue}
+Prompt (${currentAspect}): ${getFormattedPrompt(s)}
+`;
+      }).join('\n');
+      copyText(allText, `คัดลอกครบทั้ง 30 ฉาก (${currentAspect}) เรียบร้อยแล้ว`);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').innerText = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').innerText = isDark ? 'Light Mode' : 'Dark Mode';
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // Initial render
+    renderScenes();
+  </script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังพร้อมต์ (Prompts) วิดีโอสารคดี 5 นาที: ความเป็นมาของลายสักไทย (Sak Yant)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Sarabun"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    }
+    .prompt-box::-webkit-scrollbar {
+      height: 6px;
+    }
+    .prompt-box::-webkit-scrollbar-thumb {
+      background-color: rgba(156, 163, 175, 0.4);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-zinc-950 dark:text-zinc-200 transition-colors duration-200 min-h-screen">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-zinc-900/85 border-b border-slate-200 dark:border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold text-lg">
+            ยันต์
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            ชุดพร้อมต์สร้างวิดีโอ 5 นาที: ความเป็นมาของลายสักไทย
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1">
+          รวม 30 ฉาก (ฉากละ ~10 วินาที) พร้อมบทพากย์ภาษาไทย คำสั่งสร้างวิดีโอ (Veo / Flow) และตัวสลับสัดส่วน 16:9 / 9:16
+        </p>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Aspect Ratio Toggle -->
+        <div class="inline-flex rounded-lg bg-slate-100 dark:bg-zinc-800 p-1 border border-slate-200 dark:border-zinc-700" role="group">
+          <button id="btn-16-9" onclick="setAspectRatio('16:9')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-amber-500 text-zinc-950 shadow-sm">
+            แนวนอน 16:9 (YouTube)
+          </button>
+          <button id="btn-9-16" onclick="setAspectRatio('9:16')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white">
+            แนวตั้ง 9:16 (Shorts/TikTok)
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 border border-slate-200 dark:border-zinc-700 transition-colors" title="สลับโหมดสี">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter & Progress Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 border-t border-slate-100 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 dark:bg-zinc-900/50">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs">
+        <button onclick="filterAct('all')" data-act="all" class="act-btn px-3 py-1.5 rounded-full font-medium bg-slate-900 text-white dark:bg-amber-500 dark:text-zinc-950 whitespace-nowrap">
+          ทั้งหมด (30 ฉาก)
+        </button>
+        <button onclick="filterAct('1')" data-act="1" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:border-amber-500 whitespace-nowrap">
+          องก์ 1: บทนำ (ฉาก 1–4)
+        </button>
+        <button onclick="filterAct('2')" data-act="2" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:border-amber-500 whitespace-nowrap">
+          องก์ 2: สุโขทัย–อยุธยา (ฉาก 5–10)
+        </button>
+        <button onclick="filterAct('3')" data-act="3" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:border-amber-500 whitespace-nowrap">
+          องก์ 3: ความหมายยันต์ (ฉาก 11–18)
+        </button>
+        <button onclick="filterAct('4')" data-act="4" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:border-amber-500 whitespace-nowrap">
+          องก์ 4: ไหว้ครู & ข้อห้าม (ฉาก 19–24)
+        </button>
+        <button onclick="filterAct('5')" data-act="5" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:border-amber-500 whitespace-nowrap">
+          องก์ 5: ยุคปัจจุบัน (ฉาก 25–30)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="text-slate-500 dark:text-zinc-400">ความคืบหน้า:</span>
+          <span id="progress-text" class="font-bold text-amber-600 dark:text-amber-400">3 / 30 ฉาก</span>
+        </div>
+        <div class="w-24 h-2 bg-slate-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 10%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- Usage Tips Banner -->
+    <div class="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+        <strong class="text-amber-700 dark:text-amber-400">คำแนะนำการใช้งาน:</strong> 
+        กดปุ่ม <strong>"คัดลอก Prompt"</strong> ในแต่ละฉากเพื่อนำไปวางใน Gemini หรือ Google Flow ได้ทันที 
+        (ฉากที่ 1–3 ถูกติ๊กสถานะว่าสร้างแล้ว สามารถกดติ๊กช่องสี่เหลี่ยมหน้าเลขฉากเพื่อบันทึกความคืบหน้าของคุณได้ ระบบจะจำค่าไว้ในเบราว์เซอร์อัตโนมัติ)
+      </div>
+      <div class="flex gap-2 shrink-0">
+        <button onclick="copyAllPrompts()" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-zinc-950 font-semibold text-xs transition-colors shadow-sm">
+          คัดลอกทุกฉากทั้งหมด
+        </button>
+      </div>
+    </div>
+
+    <!-- Scene Cards Grid -->
+    <div id="scenes-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- Cards injected by JS -->
+    </div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 px-4 py-2.5 rounded-lg shadow-xl text-sm font-medium flex items-center gap-2">
+    <span>✓</span>
+    <span id="toast-msg">คัดลอกพร้อมต์เรียบร้อยแล้ว</span>
+  </div>
+
+  <script>
+    const scenesData = [
+      // ACT 1: บทนำ & ความขลังของอักขระยันต์ (0:00 - 0:40)
+      {
+        id: 1,
+        act: 1,
+        actTitle: "องก์ 1: บทนำ & ความขลังของอักขระยันต์",
+        time: "0:00 – 0:10",
+        title: "เปิดเรื่อง: มนต์ขลังแห่งอักขระเลขยันต์",
+        doneDefault: true,
+        narration: "เบื้องหลังลวดลายอันวิจิตรบนเรือนร่าง... ซ่อนเร้นไปด้วยศรัทธา อาคม และประวัติศาสตร์นับพันปี นี่คือเรื่องราวของ 'ลายสักไทย'",
+        promptBase: "Ancient Thai temple atmosphere at dusk, mystical traditional Thai Sak Yant sacred geometric tattoos and ancient Khom script glowing subtly on dark textured background, warm flickering candlelight and drifting incense smoke, cinematic documentary opening shot, slow camera push-in, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 2,
+        act: 1,
+        actTitle: "องก์ 1: บทนำ & ความขลังของอักขระยันต์",
+        time: "0:10 – 0:20",
+        title: "ตำราสมุดข่อยและอักขระขอมโบราณ",
+        doneDefault: true,
+        narration: "จุดเริ่มต้นไม่ได้เกิดจากความสวยงาม แต่เกิดจากความเชื่อในพลังแห่งอักขระขอมโบราณ ที่ถูกจารึกไว้ในตำราสมุดข่อยสืบทอดกันมา",
+        promptBase: "Close-up cinematic shot of an ancient Thai Samut Khoi folding-book manuscript open on a wooden table, traditional brush writing intricate ancient Khom sacred script with golden and black ink, warm candlelight, shallow depth of field, documentary style, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 3,
+        act: 1,
+        actTitle: "องก์ 1: บทนำ & ความขลังของอักขระยันต์",
+        time: "0:20 – 0:30",
+        title: "การเตรียมหมึกว่านและเข็มสักโบราณ",
+        doneDefault: true,
+        narration: "หมึกสักที่เคี่ยวจากว่านยาอาถรรพ์ ผสานกับเข็มสักทองเหลืองด้ามยาว เครื่องมือศักดิ์สิทธิ์ที่ถ่ายทอดพลังจิตจากครูบาอาจารย์",
+        promptBase: "Traditional Thai tattoo master (Ajarn) in white attire carefully preparing sacred herbal ink in a brass bowl and holding a long traditional metal Khem Sak tattoo needle in a serene wooden temple room, incense smoke rising, cinematic lighting, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 4,
+        act: 1,
+        actTitle: "องก์ 1: บทนำ & ความขลังของอักขระยันต์",
+        time: "0:30 – 0:40",
+        title: "สัมผัสแรกแห่งพิธีกรรมลงอักขระ",
+        doneDefault: false,
+        narration: "ทุกฝีเข็มที่จรดลงบนผิวหนัง คือการบริกรรมพระคาถา เพื่ออัญเชิญพุทธคุณและสิ่งศักดิ์สิทธิ์มาคุ้มครองผู้ศรัทธา",
+        promptBase: "Over-the-shoulder close-up shot of a traditional Thai tattoo master gently tapping a long metal Khem Sak needle onto a devotee's upper back in a tranquil temple hall, warm golden light, spiritual atmosphere, documentary film look, Thai narrator voiceover, video language Thai"
+      },
+
+      // ACT 2: ต้นกำเนิดสมัยสุโขทัย–อยุธยา (0:40 - 1:40)
+      {
+        id: 5,
+        act: 2,
+        actTitle: "องก์ 2: ต้นกำเนิดสมัยสุโขทัย–อยุธยา",
+        time: "0:40 – 0:50",
+        title: "รากฐานความเชื่อพราหมณ์–พุทธในสุวรรณภูมิ",
+        doneDefault: false,
+        narration: "ย้อนกลับไปสู่ยุคสุโขทัยและอยุธยา เมื่อศาสนาพุทธและพราหมณ์หลอมรวมเข้ากับความเชื่อดั้งเดิมของชาวสยาม",
+        promptBase: "Atmospheric wide shot of ancient Sukhothai historical temple ruins at sunrise with golden morning mist, stone Buddha statue and ancient pagoda silhouette, peaceful historical documentary tone, slow aerial drone pan, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 6,
+        act: 2,
+        actTitle: "องก์ 2: ต้นกำเนิดสมัยสุโขทัย–อยุธยา",
+        time: "0:50 – 1:00",
+        title: "เกราะกำบังแห่งนักรบโบราณ",
+        doneDefault: false,
+        narration: "ในยุคที่แผ่นดินลุกเป็นไฟด้วยสงคราม นักรบไทยต่างพึ่งพาการสักยันต์เป็นเสมือนเกราะแก้วคุ้มกันภัยในสมรภูมิ",
+        promptBase: "Historical cinematic scene of ancient Siamese warriors in traditional battle armor preparing for war at an encampment, torchlight illuminating sacred Sak Yant tattoos across their chests and backs, dramatic cinematic atmosphere, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 7,
+        act: 2,
+        actTitle: "องก์ 2: ต้นกำเนิดสมัยสุโขทัย–อยุธยา",
+        time: "1:00 – 1:10",
+        title: "คงกระพันชาตรีและแคล้วคลาด",
+        doneDefault: false,
+        narration: "ความเชื่อเรื่อง 'คงกระพันชาตรี' ฟันแทงไม่เข้า และ 'แคล้วคลาด' ปลอดภัยจากศาสตราวุธ สร้างขวัญกำลังใจอันยิ่งใหญ่ให้แก่ไพร่พล",
+        promptBase: "Dramatic slow-motion historical reenactment of an ancient Thai warrior holding twin swords amidst misty battlefield smoke, sacred tattoos visible on arms, intense determined expression, cinematic color grading, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 8,
+        act: 2,
+        actTitle: "องก์ 2: ต้นกำเนิดสมัยสุโขทัย–อยุธยา",
+        time: "1:10 – 1:20",
+        title: "พระเกจิอาจารย์ผู้เรืองวิทยาคม",
+        doneDefault: false,
+        narration: "วัดวาอารามในสมัยอยุธยาจึงเป็นศูนย์กลางแห่งวิชาไสยเวท โดยมีพระเกจิอาจารย์ผู้ทรงศีลเป็นผู้ประสิทธิ์ประสาทวิชาให้แก่ลูกศิษย์",
+        promptBase: "Interior of an ancient Ayutthaya wooden monastery, warm shafts of sunlight piercing through dusty air onto an elderly Thai monk meditating beside ancient palm-leaf scriptures, serene and sacred mood, documentary cinematography, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 9,
+        act: 2,
+        actTitle: "องก์ 2: ต้นกำเนิดสมัยสุโขทัย–อยุธยา",
+        time: "1:20 – 1:30",
+        title: "การสักเลขไพร่: สัญลักษณ์ทางสังคมในอดีต",
+        doneDefault: false,
+        narration: "นอกเหนือจากเรื่องอาคม ในอดีตการสักยังใช้เป็นเครื่องหมายทางสังคม เรียกว่า 'การสักเลข' เพื่อระบุสังกัดมูลนายของชายฉกรรจ์",
+        promptBase: "Historical depiction of ancient Siamese scribes recording names on palm leaves while a man shows a traditional wrist mark in a classic wooden pavilion, authentic historical costumes, natural daylight, documentary style, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 10,
+        act: 2,
+        actTitle: "องก์ 2: ต้นกำเนิดสมัยสุโขทัย–อยุธยา",
+        time: "1:30 – 1:40",
+        title: "จากสนามรบสู่พุทธคุณด้านเมตตามหานิยม",
+        doneDefault: false,
+        narration: "เมื่อบ้านเมืองเข้าสู่ความสงบในยุคต้นรัตนโกสินทร์ พุทธคุณของลายสักจึงขยายสู่ด้านเมตตามหานิยม ค้าขายเจริญรุ่งเรือง และโชคลาภ",
+        promptBase: "Vibrant traditional 19th-century Rattanakosin riverside market scene with wooden boats, merchants trading peacefully, warm golden hour sunlight, nostalgic historical documentary look, Thai narrator voiceover, video language Thai"
+      },
+
+      // ACT 3: ความหมายของยันต์และลายสัตว์มงคล (1:40 - 3:00)
+      {
+        id: 11,
+        act: 3,
+        actTitle: "องก์ 3: ความหมายของยันต์และลายสัตว์มงคล",
+        time: "1:40 – 1:50",
+        title: "ยันต์ครู: ยันต์เก้ายอด",
+        doneDefault: false,
+        narration: "ในบรรดายันต์ทั้งปวง 'ยันต์เก้ายอด' เปรียบเสมือนยันต์ครูสูงสุด เป็นตัวแทนของยอดเขาพระสุเมรุและคุณพระรัตนตรัยทั้งเก้าประการ",
+        promptBase: "Detailed artistic macro shot of a traditional Thai Kao Yord (Nine Spires) Sak Yant tattoo on a person's upper back, intricate geometric lines and Khom lettering, soft dramatic rim lighting highlighting skin texture, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 12,
+        act: 3,
+        actTitle: "องก์ 3: ความหมายของยันต์และลายสัตว์มงคล",
+        time: "1:50 – 2:00",
+        title: "ยันต์แปดทิศ: เกราะคุ้มกันทั่วสารทิศ",
+        doneDefault: false,
+        narration: "'ยันต์แปดทิศ' ยันต์แห่งการเดินทาง ที่เชื่อว่าไม่ว่าจะมุ่งหน้าไปในทิศทางใด ย่อมได้รับการคุ้มครองให้แคล้วคลาดปลอดภัยเสมอ",
+        promptBase: "Artistic close-up of a traditional Thai Paed Tidt (Eight Directions) octagonal sacred tattoo design drawn with fine black ink on aged parchment paper, subtle golden glow tracing the eight points, documentary visual, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 13,
+        act: 3,
+        actTitle: "องก์ 3: ความหมายของยันต์และลายสัตว์มงคล",
+        time: "2:00 – 2:10",
+        title: "ยันต์ห้าแถว: หนุนดวงและเมตตามหานิยม",
+        doneDefault: false,
+        narration: "'ยันต์ห้าแถว' ยันต์ยอดนิยมที่รวมพุทธคุณทั้ง 5 ด้าน ทั้งแก้ฮวงจุ้ย หนุนดวงชะตา เมตตามหานิยม โชคลาภ และแคล้วคลาดไว้ในหนึ่งเดียว",
+        promptBase: "Elegant cinematic close-up of a traditional Thai Hah Taew (Five Rows) sacred vertical script tattoo on a left shoulder blade, warm soft temple lighting, sharp focus on traditional Khom calligraphy, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 14,
+        act: 3,
+        actTitle: "องก์ 3: ความหมายของยันต์และลายสัตว์มงคล",
+        time: "2:10 – 2:20",
+        title: "ยันต์เสือเผ่น: พลังแห่งอำนาจและบารมี",
+        doneDefault: false,
+        narration: "นอกจากอักขระ ยังมีลายสักรูปสัตว์มงคล เช่น 'เสือเผ่น' ที่สื่อถึงความน่าเกรงขาม ตบะเดชะ อำนาจบารมี และความเป็นผู้นำ",
+        promptBase: "Cinematic transition from an artistic ink illustration of a leaping Thai sacred tiger (Suea Phen) surrounded by Khom script to a powerful tiger walking through misty jungle light, symbolic documentary visual, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 15,
+        act: 3,
+        actTitle: "องก์ 3: ความหมายของยันต์และลายสัตว์มงคล",
+        time: "2:20 – 2:30",
+        title: "ยันต์หนุมาน: ความว่องไวและไม่รู้จักแพ้",
+        doneDefault: false,
+        narration: "'หนุมานคลุกฝุ่น' หรือหนุมานเชิญธง สัญลักษณ์แห่งความแคล่วคล่องว่องไว สติปัญญาเฉียบแหลม และความกล้าหาญที่ไม่เคยพ่ายแพ้",
+        promptBase: "Detailed traditional Thai fine-line ink drawing of Hanuman holding a sacred flag amidst swirling auspicious Thai motifs and Khom script, dramatic golden candlelight on dark background, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 16,
+        act: 3,
+        actTitle: "องก์ 3: ความหมายของยันต์และลายสัตว์มงคล",
+        time: "2:30 – 2:40",
+        title: "ยันต์หงส์คู่และสาริกาลิ้นทอง: เสน่ห์แห่งวาจา",
+        doneDefault: false,
+        narration: "สำหรับผู้ที่ต้องการเสริมเสน่ห์และความนิยมชมชอบ ลายสัก 'หงส์คู่' และ 'สาริกาลิ้นทอง' จะช่วยเสริมสิริมงคลด้านการเจรจาและการค้า",
+        promptBase: "Intricate traditional Thai gold-leaf and black ink artwork depicting twin mythical swans (Hong Khu) surrounded by delicate Thai floral patterns and sacred script, warm luminous lighting, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 17,
+        act: 3,
+        actTitle: "องก์ 3: ความหมายของยันต์และลายสัตว์มงคล",
+        time: "2:40 – 2:50",
+        title: "ความแตกต่างระหว่าง 'สักหมึก' และ 'สักน้ำมัน'",
+        doneDefault: false,
+        narration: "การสักยันต์แบ่งออกเป็น 2 รูปแบบหลัก คือ 'สักหมึก' ที่ทิ้งลวดลายชัดเจนบนผิว และ 'สักน้ำมัน' ที่มองไม่เห็นรอยแต่ยังคงพุทธคุณไว้ครบถ้วน",
+        promptBase: "Split-style documentary visual showing two traditional bowls side by side: one filled with dark black herbal tattoo ink and the other with golden consecrated sesame oil (Nam Man Wan) with herbs, warm temple table setting, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 18,
+        act: 3,
+        actTitle: "องก์ 3: ความหมายของยันต์และลายสัตว์มงคล",
+        time: "2:50 – 3:00",
+        title: "สักน้ำมัน: ทางเลือกสำหรับผู้ทำงานราชการและคนทั่วไป",
+        doneDefault: false,
+        narration: "การสักน้ำมันจึงเป็นที่นิยมสำหรับข้าราชการหรือผู้ที่ไม่ต้องการให้เห็นรอยสักภายนอก แต่ยังคงยึดมั่นในคำสอนและศรัทธา",
+        promptBase: "Close-up of a Thai tattoo master dipping a brass Khem Sak needle into golden consecrated herbal oil and gently tapping it onto a devotee's forearm leaving no visible ink mark, serene atmosphere, Thai narrator voiceover, video language Thai"
+      },
+
+      // ACT 4: พิธีไหว้ครูและข้อห้าม (3:00 - 4:00)
+      {
+        id: 19,
+        act: 4,
+        actTitle: "องก์ 4: พิธีไหว้ครูและข้อห้าม (ศีลธรรม)",
+        time: "3:00 – 3:10",
+        title: "หัวใจสำคัญ: พิธีครอบครูและไหว้ครูประจำปี",
+        doneDefault: false,
+        narration: "หัวใจสำคัญของผู้มีรอยสักยันต์ คือความกตัญญูกตเวที ในทุกปีศิษยานุศิษย์จะมารวมตัวกันใน 'พิธีไหว้ครู' เพื่อรำลึกถึงพระคุณครูบาอาจารย์",
+        promptBase: "Grand traditional Thai Wai Khru ceremony at a temple courtyard, hundreds of devotees dressed in white sitting respectfully before an altar adorned with ornate Bai Sri banana-leaf offerings, incense smoke and sunlight, documentary wide shot, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 20,
+        act: 4,
+        actTitle: "องก์ 4: พิธีไหว้ครูและข้อห้าม (ศีลธรรม)",
+        time: "3:10 – 3:20",
+        title: "พานบายศรีและเครื่องสักการะ",
+        doneDefault: false,
+        narration: "พานบายศรี ดอกไม้ ธูปเทียน และเศียรพ่อแก่ ถูกจัดเตรียมอย่างประณีต เพื่อแสดงความเคารพต่อบูรพาจารย์ผู้ประสิทธิ์ประสาทวิชา",
+        promptBase: "Close-up of traditional Thai Bai Sri folded banana-leaf offerings, jasmine garlands, lit incense sticks, candles, and classical Thai hermit masks (Pho Kae) on a sacred ceremonial altar, warm golden tones, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 21,
+        act: 4,
+        actTitle: "องก์ 4: พิธีไหว้ครูและข้อห้าม (ศีลธรรม)",
+        time: "3:20 – 3:30",
+        title: "การครอบครูเพื่อความเป็นสิริมงคล",
+        doneDefault: false,
+        narration: "พิธีครอบครูและการประพรมน้ำพระพุทธมนต์ เปรียบเสมือนการทบทวนคำมั่นสัญญาและเติมพลังใจให้ศิษย์ดำเนินชีวิตอย่างมีสติ",
+        promptBase: "Respectful documentary shot of a revered Thai master sprinkling holy water (Nam Mon) over bowed devotees during a Wai Khru blessing ceremony, droplets catching the morning sunlight, peaceful spiritual mood, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 22,
+        act: 4,
+        actTitle: "องก์ 4: พิธีไหว้ครูและข้อห้าม (ศีลธรรม)",
+        time: "3:30 – 3:40",
+        title: "ข้อห้ามและศีลธรรม: กุศโลบายควบคุมจิตใจ",
+        doneDefault: false,
+        narration: "รอยสักจะศักดิ์สิทธิ์ได้ต้องมาพร้อม 'ข้อห้าม' ซึ่งเป็นกุศโลบายอันแยบยลของคนโบราณในการสอนให้ผู้คนตั้งมั่นอยู่ในศีลธรรม",
+        promptBase: "Serene shot of a devotee lighting incense sticks and praying respectfully before a golden Buddha image inside a quiet Thai temple hall, soft warm light, contemplative documentary atmosphere, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 23,
+        act: 4,
+        actTitle: "องก์ 4: พิธีไหว้ครูและข้อห้าม (ศีลธรรม)",
+        time: "3:40 – 3:50",
+        title: "ศีล 5 และความกตัญญูต่อบิดามารดา",
+        doneDefault: false,
+        narration: "ข้อห้ามสำคัญคือ ห้ามผิดศีล 5 ห้ามลักขโมย ห้ามผิดลูกผิดเมียผู้อื่น และที่สำคัญที่สุดคือ ห้ามด่าทอหรือเนรคุณบิดามารดา",
+        promptBase: "Heartwarming cinematic shot of a young Thai man bowing respectfully at the feet of his elderly parents offering jasmine garlands in a traditional Thai home, warm soft daylight, emotional documentary tone, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 24,
+        act: 4,
+        actTitle: "องก์ 4: พิธีไหว้ครูและข้อห้าม (ศีลธรรม)",
+        time: "3:50 – 4:00",
+        title: "คำเตือนสติบนเรือนร่าง",
+        doneDefault: false,
+        narration: "หากผู้ใดฝ่าฝืนข้อห้าม เชื่อว่าอาคมจะเสื่อมคลาย รอยสักจึงไม่ใช่เครื่องอวดอ้าง แต่เป็นเครื่องเตือนสติให้ทำความดีอยู่เสมอ",
+        promptBase: "Close-up silhouette of a person's back showing intricate Sak Yant tattoos illuminated by soft golden window light in a quiet temple, symbolizing mindfulness and self-discipline, cinematic documentary framing, Thai narrator voiceover, video language Thai"
+      },
+
+      // ACT 5: ยุคปัจจุบันและบทสรุป (4:00 - 5:00)
+      {
+        id: 25,
+        act: 5,
+        actTitle: "องก์ 5: ยุคปัจจุบันและบทสรุป",
+        time: "4:00 – 4:10",
+        title: "จากความเชื่อสู่ศิลปะระดับโลก",
+        doneDefault: false,
+        narration: "กาลเวลาผ่านไป ลายสักไทยได้ก้าวข้ามขีดจำกัดทางวัฒนธรรม กลายเป็นงานศิลปะและจิตวิญญาณที่ผู้คนทั่วโลกต่างหลงใหล",
+        promptBase: "Cinematic aerial view of Bangkok's Chao Phraya River and Wat Arun temple at twilight blending ancient heritage with modern city lights, smooth camera glide, high-end documentary style, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 26,
+        act: 5,
+        actTitle: "องก์ 5: ยุคปัจจุบันและบทสรุป",
+        time: "4:10 – 4:20",
+        title: "ชาวต่างชาติเดินทางมาสัมผัสศรัทธาถึงเมืองไทย",
+        doneDefault: false,
+        narration: "ในแต่ละปี นักท่องเที่ยวและผู้ศรัทธาจากทั่วทุกมุมโลก ต่างเดินทางมายังประเทศไทย เพื่อสัมผัสประสบการณ์การสักยันต์แบบดั้งเดิมด้วยตนเอง",
+        promptBase: "Documentary scene inside a traditional Thai Sak Yant studio where an international visitor respectfully receives a traditional bamboo/metal needle tattoo from a Thai Ajarn, warm respectful cultural exchange, natural lighting, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 27,
+        act: 5,
+        actTitle: "องก์ 5: ยุคปัจจุบันและบทสรุป",
+        time: "4:20 – 4:30",
+        title: "การประยุกต์สู่ศิลปะร่วมสมัยและแฟชั่น",
+        doneDefault: false,
+        narration: "ลวดลายอันเป็นเอกลักษณ์ยังถูกนำไปต่อยอดในงานออกแบบร่วมสมัย ทั้งงานจิตรกรรม แฟชั่น และสื่อสร้างสรรค์ สะท้อนซอฟต์พาวเวอร์ของไทย",
+        promptBase: "Modern Thai art gallery exhibition displaying large contemporary canvas paintings inspired by traditional Sak Yant geometry and Thai motifs, visitors admiring the artwork, clean gallery lighting, documentary style, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 28,
+        act: 5,
+        actTitle: "องก์ 5: ยุคปัจจุบันและบทสรุป",
+        time: "4:30 – 4:40",
+        title: "การอนุรักษ์ภูมิปัญญาครูช่างสักไทย",
+        doneDefault: false,
+        narration: "ท่ามกลางยุคสมัยที่เปลี่ยนไป เหล่าครูสักรุ่นใหม่ยังคงสืบสานความถูกต้องของอักขระและพิธีกรรม เพื่อรักษาจิตวิญญาณดั้งเดิมไม่ให้สูญหาย",
+        promptBase: "Close-up of a young Thai master artist carefully sketching traditional Thai Yant patterns onto tracing paper beside an older master in a workshop, passing down heritage, warm natural light, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 29,
+        act: 5,
+        actTitle: "องก์ 5: ยุคปัจจุบันและบทสรุป",
+        time: "4:40 – 4:50",
+        title: "คุณค่าที่แท้จริงของลายสักไทย",
+        doneDefault: false,
+        narration: "เพราะคุณค่าที่แท้จริงของลายสักไทย ไม่ได้อยู่ที่ความคงกระพันทางกาย แต่อยู่ที่ความเข้มแข็งของจิตใจและการยึดมั่นในความดีงาม",
+        promptBase: "Inspiring slow-motion portrait of a Thai person standing peacefully overlooking misty mountains at sunrise, subtle Sak Yant tattoo visible at the nape of the neck, golden morning rays, uplifting documentary mood, Thai narrator voiceover, video language Thai"
+      },
+      {
+        id: 30,
+        act: 5,
+        actTitle: "องก์ 5: ยุคปัจจุบันและบทสรุป",
+        time: "4:50 – 5:00",
+        title: "บทสรุป: มรดกภูมิปัญญาบนผืนหนังแห่งสยาม",
+        doneDefault: false,
+        narration: "ลายสักไทย... มรดกแห่งศรัทธา ศิลปะ และภูมิปัญญา ที่ยังคงมีชีวิตและลมหายใจสืบต่อไปตราบนานเท่านาน",
+        promptBase: "Epic closing documentary shot of a golden Thai temple chedi against a dramatic sunset sky with subtle glowing golden Khom script fading gently into the clouds, serene cinematic finale, slow tilt up, Thai narrator voiceover, video language Thai"
+      }
+    ];
+
+    let currentAspect = '16:9';
+    let currentActFilter = 'all';
+    let completedScenes = JSON.parse(localStorage.getItem('sak_yant_completed_scenes')) || {};
+
+    // Initialize defaults if never saved
+    if (Object.keys(completedScenes).length === 0) {
+      scenesData.forEach(s => {
+        if (s.doneDefault) completedScenes[s.id] = true;
+      });
+      localStorage.setItem('sak_yant_completed_scenes', JSON.stringify(completedScenes));
+    }
+
+    function getFormattedPrompt(scene) {
+      return `${scene.promptBase}, ${currentAspect} aspect ratio`;
+    }
+
+    function renderScenes() {
+      const container = document.getElementById('scenes-container');
+      container.innerHTML = '';
+
+      const filtered = currentActFilter === 'all' 
+        ? scenesData 
+        : scenesData.filter(s => String(s.act) === currentActFilter);
+
+      filtered.forEach(scene => {
+        const isDone = !!completedScenes[scene.id];
+        const fullPrompt = getFormattedPrompt(scene);
+
+        const card = document.createElement('div');
+        card.className = `rounded-xl border transition-all duration-200 p-5 flex flex-col justify-between ${
+          isDone 
+            ? 'bg-emerald-50/40 dark:bg-emerald-950/15 border-emerald-200 dark:border-emerald-900/50' 
+            : 'bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 hover:border-amber-500/50'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <!-- Card Top Meta -->
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" id="chk-${scene.id}" ${isDone ? 'checked' : ''} onchange="toggleDone(${scene.id})"
+                  class="w-4 h-4 rounded accent-amber-500 cursor-pointer" title="ทำเครื่องหมายว่าสร้างฉากนี้แล้ว">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30">
+                  ฉากที่ ${scene.id}
+                </span>
+                <span class="text-xs font-mono text-slate-500 dark:text-zinc-400 bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded">
+                  ⏱ ${scene.time}
+                </span>
+              </div>
+              <span class="text-[11px] text-slate-400 dark:text-zinc-500 text-right">
+                ${scene.actTitle.split(':')[0]}
+              </span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2 ${isDone ? 'line-through opacity-75' : ''}">
+              ${scene.title}
+            </h3>
+
+            <!-- Thai Narration -->
+            <div class="mb-3.5 p-3 rounded-lg bg-slate-100/80 dark:bg-zinc-800/70 border-l-4 border-amber-500">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">
+                🎙️ บทเสียงบรรยายภาษาไทย (~10 วินาที)
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 dark:text-zinc-200 leading-relaxed">
+                "${scene.narration}"
+              </p>
+            </div>
+
+            <!-- Video Prompt Box -->
+            <div class="mb-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
+                  🎬 Video Prompt (${currentAspect})
+                </span>
+              </div>
+              <div class="prompt-box p-3 rounded-lg bg-slate-900 text-zinc-200 dark:bg-zinc-950 border border-slate-800 dark:border-zinc-800 font-mono text-xs leading-relaxed select-all">
+                ${fullPrompt}
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-zinc-800/80">
+            <button onclick="copyPrompt(${scene.id})" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-zinc-800 dark:hover:bg-amber-500 text-white dark:hover:text-zinc-950 font-medium text-xs transition-colors">
+              <span>📋</span> คัดลอก Prompt ฉากที่ ${scene.id}
+            </button>
+            <button onclick="copyFullScene(${scene.id})" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-zinc-800/60 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-300 text-xs font-medium transition-colors" title="คัดลอกทั้งบทพากย์และ Prompt">
+              คัดลอกพร้อมบทพากย์
+            </button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function setAspectRatio(ratio) {
+      currentAspect = ratio;
+      const btn16 = document.getElementById('btn-16-9');
+      const btn9 = document.getElementById('btn-9-16');
+
+      if (ratio === '16:9') {
+        btn16.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-amber-500 text-zinc-950 shadow-sm";
+        btn9.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white";
+      } else {
+        btn9.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-amber-500 text-zinc-950 shadow-sm";
+        btn16.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white";
+      }
+
+      renderScenes();
+      showToast(`เปลี่ยนสัดส่วนภาพเป็น ${ratio} แล้ว`);
+    }
+
+    function filterAct(act) {
+      currentActFilter = act;
+      document.querySelectorAll('.act-btn').forEach(btn => {
+        if (btn.dataset.act === act) {
+          btn.className = "act-btn px-3 py-1.5 rounded-full font-medium bg-slate-900 text-white dark:bg-amber-500 dark:text-zinc-950 whitespace-nowrap";
+        } else {
+          btn.className = "act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700 hover:border-amber-500 whitespace-nowrap";
+        }
+      });
+      renderScenes();
+    }
+
+    function toggleDone(id) {
+      if (completedScenes[id]) {
+        delete completedScenes[id];
+      } else {
+        completedScenes[id] = true;
+      }
+      localStorage.setItem('sak_yant_completed_scenes', JSON.stringify(completedScenes));
+      renderScenes();
+    }
+
+    function updateProgress() {
+      const doneCount = Object.keys(completedScenes).length;
+      const total = scenesData.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('progress-text').innerText = `${doneCount} / ${total} ฉาก`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function copyPrompt(id) {
+      const scene = scenesData.find(s => s.id === id);
+      if (!scene) return;
+      navigator.clipboard.writeText(getFormattedPrompt(scene));
+      showToast(`คัดลอก Prompt ฉากที่ ${id} (${currentAspect}) แล้ว`);
+    }
+
+    function copyFullScene(id) {
+      const scene = scenesData.find(s => s.id === id);
+      if (!scene) return;
+      const text = `ฉากที่ ${scene.id} (${scene.time}) - ${scene.title}
+บทพากย์: "${scene.narration}"
+Prompt: ${getFormattedPrompt(scene)}`;
+      navigator.clipboard.writeText(text);
+      showToast(`คัดลอกข้อมูลฉากที่ ${id} พร้อมบทพากย์แล้ว`);
+    }
+
+    function copyAllPrompts() {
+      const allText = scenesData.map(s => {
+        return `=== ฉากที่ ${s.id} (${s.time}) : ${s.title} ===
+บทพากย์ไทย: "${s.narration}"
+Prompt (${currentAspect}): ${getFormattedPrompt(s)}
+`;
+      }).join('
+');
+      navigator.clipboard.writeText(allText);
+      showToast(`คัดลอกครบทั้ง 30 ฉาก (${currentAspect}) เรียบร้อยแล้ว`);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').innerText = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').innerText = isDark ? 'Light Mode' : 'Dark Mode';
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // Initial render
+    renderScenes();
+  </script>
+</body>
+</html>

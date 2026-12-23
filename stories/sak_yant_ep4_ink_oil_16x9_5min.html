@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EP.4 สูตรลับหมึกสักโบราณ &amp; ตำนานสักน้ำมัน (16:9 Widescreen) — แนวสมจริง ระทึกขวัญ ลึกลับ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Sarabun"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            crimson: {
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              900: '#7f1d1d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Sarabun', sans-serif;
+    }
+    .prompt-box::-webkit-scrollbar {
+      height: 6px;
+    }
+    .prompt-box::-webkit-scrollbar-thumb {
+      background-color: rgba(185, 28, 28, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-900 dark:bg-zinc-950 dark:text-zinc-200 transition-colors duration-200 min-h-screen">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-zinc-950/90 border-b border-stone-200 dark:border-zinc-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-red-600/15 text-red-700 dark:text-red-400 border border-red-600/35 font-bold text-sm">
+            EP.4
+          </span>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-2xl font-bold tracking-tight text-stone-900 dark:text-white">
+                สูตรลับ "หมึกสักโบราณ" &amp; ตำนาน "สักน้ำมัน" — แนวสมจริง ระทึกขวัญ ลึกลับ
+              </h1>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded bg-red-600/15 text-red-700 dark:text-red-400 border border-red-600/30">
+                16:9 Widescreen Thriller
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-zinc-400 mt-0.5">
+              30 ฉาก (ฉากละ ~10–12 วินาที) พร้อมบทพากย์ระทึกขวัญ กำกับน้ำเสียง ไกด์ SFX และ Prompt ภาพสมจริง 35mm สำหรับ YouTube 16:9
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex rounded-lg bg-stone-100 dark:bg-zinc-900 p-1 border border-stone-200 dark:border-zinc-800" role="group">
+          <button id="btn-16-9" onclick="setAspectRatio('16:9')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-red-600 text-white shadow-sm">
+            แนวนอน 16:9 (YouTube)
+          </button>
+          <button id="btn-9-16" onclick="setAspectRatio('9:16')" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white">
+            แนวตั้ง 9:16 (Reels/Shorts)
+          </button>
+        </div>
+
+        <button onclick="toggleTheme()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-stone-100 dark:bg-zinc-900 hover:bg-stone-200 dark:hover:bg-zinc-800 border border-stone-200 dark:border-zinc-800 transition-colors" title="สลับโหมดสี">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Light Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter & Progress Bar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 border-t border-stone-200/80 dark:border-zinc-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-stone-50/80 dark:bg-zinc-900/60">
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs">
+        <button onclick="filterAct('all')" data-act="all" class="act-btn px-3 py-1.5 rounded-full font-medium bg-red-600 text-white whitespace-nowrap">
+          ทั้งหมด (30 ฉาก)
+        </button>
+        <button onclick="filterAct('1')" data-act="1" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 1: ปริศนาถ้วยหมึกสีดำ (1–4)
+        </button>
+        <button onclick="filterAct('2')" data-act="2" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 2: สูตรลับหุงหมึกโบราณ (5–11)
+        </button>
+        <button onclick="filterAct('3')" data-act="3" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 3: ตำนานสักน้ำมันล่องหน (12–17)
+        </button>
+        <button onclick="filterAct('4')" data-act="4" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 4: สายขาว vs น้ำมันอาถรรพ์ (18–24)
+        </button>
+        <button onclick="filterAct('5')" data-act="5" class="act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap">
+          องก์ 5: พลังที่ซึมลึกกว่าผิวหนัง (25–30)
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-stone-500 dark:text-zinc-400">ความคืบหน้า:</span>
+          <span id="progress-text" class="font-bold text-red-600 dark:text-red-400">0 / 30 ฉาก</span>
+        </div>
+        <div class="w-24 h-2 bg-stone-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-red-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Production Guide Banner -->
+    <div class="mb-8 rounded-2xl border border-red-600/25 bg-gradient-to-br from-red-50/80 via-white to-stone-50 dark:from-red-950/25 dark:via-zinc-900 dark:to-zinc-950 p-5 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <h2 class="text-sm font-bold text-red-700 dark:text-red-400 flex items-center gap-2">
+            <span>🎥</span> แนวทางกำกับภาพและเสียง EP.4 (YouTube 16:9 Widescreen — Dark Cinema Thriller)
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-zinc-300 leading-relaxed max-w-4xl">
+            ภาคต่อจาก EP.3 ด้วยสไตล์สารคดีระทึกขวัญ 35mm สมจริงจัดเต็มในสัดส่วน <strong>16:9 Widescreen</strong> โฟกัสงานภาพมาโครสุดขลัง: เขม่าตะเกียง บดว่าน 108 พิธีเคี่ยวหมึก หยดน้ำมันงาเสกสีทอง และรอยสักน้ำมันล่องหนใต้แสงเทียน Chiaroscuro พากย์ด้วยเสียงทุ้มลึก Charon โทนเดียวกับ EP.1–EP.3
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="copyAllNarration()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-white border border-zinc-700 transition-colors shadow-sm">
+            <span>🎙️</span> คัดลอกบทพากย์ทั้งหมด (30 ฉาก)
+          </button>
+          <button onclick="copyAllPrompts()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors shadow-sm">
+            <span>📋</span> คัดลอก Prompt ทั้งหมด
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenes Grid -->
+    <div id="scenes-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 shadow-2xl border border-zinc-700 dark:border-zinc-300 text-sm font-medium">
+      <span class="text-red-500">✓</span>
+      <span id="toast-msg">คัดลอกแล้ว</span>
+    </div>
+  </div>
+
+  <script>
+    const scenesData = [
+      // ACT 1: ปริศนาถ้วยหมึกสีดำ (1-4)
+      {
+        id: 1, act: 1, actName: "องก์ 1: ปริศนาถ้วยหมึกสีดำ", time: "0:00 - 0:10",
+        title: "หยดหมึกในถ้วยทองเหลือง",
+        voiceCue: "กระซิบทุ้มต่ำ ช้า ชวนสงสัย เปิดปมความลับ",
+        narration: "เคยสงสัยไหม... หมึกสีดำในถ้วยทองเหลืองของอาจารย์สักยันต์โบราณ แท้จริงแล้วมันคือหมึกธรรมดา... หรือมีส่วนผสมลับบางอย่างซ่อนอยู่ข้างใน?",
+        sfxCue: "Deep sub-bass rumble, faint metallic clink of steel rod dipping into thick black ink, gentle beeswax candle crackle",
+        promptBase: "Extreme 35mm dark thriller macro close-up of a tarnished antique brass bowl filled with glossy jet-black traditional Sak Yant ink beside a flickering beeswax candle in a pitch-black Thai temple room, the sharp tip of a long steel Khem Sak rod dipping slowly into the ink and lifting a single thick glistening black droplet, drifting white incense smoke, stark chiaroscuro lighting"
+      },
+      {
+        id: 2, act: 1, actName: "องก์ 1: ปริศนาถ้วยหมึกสีดำ", time: "0:10 - 0:20",
+        title: "การปรุงหมึกในเงามืด",
+        voiceCue: "ขรึมขลัง ลึกลับ ราวแอบดูพิธีลับ",
+        narration: "ก่อนยุคสมัยของหมึกสักสมัยใหม่ ครูบาอาจารย์ต้องหุงและบดหมึกสักขึ้นเองด้วยมือ ผ่านพิธีกรรมที่ถูกปิดเป็นความลับเฉพาะศิษย์เอกเท่านั้น",
+        sfxCue: "Rhythmic heavy stone pestle grinding dry herbs and charcoal inside a stone mortar, quiet night wind outside wooden hall",
+        promptBase: "Cinematic 35mm medium widescreen shot inside a shadowy traditional Thai wooden pavilion at night, an elderly white-robed Sak Yant master slowly grinding dark dried herbs and fine black charcoal soot inside a weathered granite mortar with a heavy stone pestle, illuminated by a single flickering oil lamp, dramatic chiaroscuro shadows and curling incense haze"
+      },
+      {
+        id: 3, act: 1, actName: "องก์ 1: ปริศนาถ้วยหมึกสีดำ", time: "0:20 - 0:30",
+        title: "ตำราหุงหมึกและมวลสารโบราณ",
+        voiceCue: "ทุ้มลึก จริงจัง ราวเปิดคัมภีร์ลับ",
+        narration: "ในตำราโบราณเรียกสิ่งนี้ว่า หมึกครู เพราะทุกหยดที่แทงผ่านปลายเข็ม ไม่ใช่แค่เม็ดสี... แต่คือมวลสารอาคมที่ถูกปรุงให้หลอมรวมกับร่างกาย",
+        sfxCue: "Dry rustling of banana leaves and ancient palm-leaf manuscript, faint low ambient temple chime",
+        promptBase: "Overhead 35mm dark documentary shot gliding slowly over an aged dark teak table laid with fresh dark green banana leaves holding dried wild medicinal roots, black sesame seeds, raw beeswax, and velvety black soot beside an unrolled weathered palm-leaf Khom scripture, warm directional candlelight casting deep moody shadows"
+      },
+      {
+        id: 4, act: 1, actName: "องก์ 1: ปริศนาถ้วยหมึกสีดำ", time: "0:30 - 0:40",
+        title: "รอยหมึกที่ซึมลึกสู่สายเลือด",
+        voiceCue: "นุ่มลึก เยือกเย็น ชวนขนลุก",
+        narration: "คนโบราณเชื่อว่า เมื่อหมึกศักดิ์สิทธิ์ซึมลึกลงใต้ผิวหนัง พลังของว่านยาและมนต์คาถาจะไหลเวียนอยู่ในสายเลือดไปจนวันสุดท้ายของชีวิต",
+        sfxCue: "Slow steady human heartbeat, faint eerie wind through temple eaves, subtle flickering flame",
+        promptBase: "Cinematic 35mm close-up of a weathered Thai man's bare upper back in dim flickering candlelight, displaying an aged hand-poked dark blue-black Sak Yant with intricate ancient Khom script embedded deeply in realistic textured skin, thin wisps of incense smoke drifting past in chiaroscuro darkness"
+      },
+
+      // ACT 2: สูตรลับหุงหมึกโบราณ (5-11)
+      {
+        id: 5, act: 2, actName: "องก์ 2: สูตรลับหุงหมึกโบราณ", time: "0:40 - 0:50",
+        title: "เขม่าตะเกียงและเขม่าก้นหม้อ",
+        voiceCue: "ชัดเจน มีจังหวะ ชวนติดตามขั้นตอนโบราณ",
+        narration: "หัวใจหลักของสีดำอมเขียวในหมึกสักโบราณ มาจากเขม่าตะเกียงน้ำมันงา หรือเขม่าก้นหม้อดินที่ผ่านการลนไฟอย่างพิถีพิถัน",
+        sfxCue: "Crackling orange oil-lamp flame licking clay pottery, low warm fire hum, quiet nocturnal ambience",
+        promptBase: "Extreme 35mm macro close-up of a bright flickering oil-lamp flame gently licking the underside of an inverted rustic terracotta clay lid in a dark room, rich velvety black carbon soot building up slowly on the curved clay surface, warm amber firelight contrasting against obsidian shadows"
+      },
+      {
+        id: 6, act: 2, actName: "องก์ 2: สูตรลับหุงหมึกโบราณ", time: "0:50 - 1:00",
+        title: "เก็บผงเขม่าบริสุทธิ์",
+        voiceCue: "ละเอียดอ่อน นิ่ง และตั้งใจ",
+        narration: "ผงเขม่าละเอียดสีดำสนิทเหล่านี้จะถูกขูดเก็บทีละน้อย เพื่อให้ได้เม็ดสีบริสุทธิ์ที่ฝังติดทนนานใต้ชั้นผิวหนังนับสิบปีโดยไม่เลือนหาย",
+        sfxCue: "Soft dry scraping of bamboo sliver against clay, tiny particles falling gently into wooden bowl, quiet eerie room tone",
+        promptBase: "Intimate 35mm macro shot of weathered elderly hands using a thin shaved bamboo sliver to carefully scrape fine velvety black soot off a blackened clay lid into a dark aged wooden bowl, microscopic dust motes glowing in a narrow beam of warm candlelight, raw realistic documentary texture"
+      },
+      {
+        id: 7, act: 2, actName: "องก์ 2: สูตรลับหุงหมึกโบราณ", time: "1:00 - 1:10",
+        title: "ว่านร้อยแปดจากป่าลึก",
+        voiceCue: "ลึกลับ พาผู้ชมเข้าสู่พงไพรยามค่ำคืน",
+        narration: "แต่สิ่งที่ทำให้หมึกครูต่างจากหมึกทั่วไป คือการนำว่านสมุนไพรหายากกว่าหนึ่งร้อยแปดชนิด ทั้งว่านคงกระพันและว่านเมตตามหานิยม มาเป็นส่วนผสมหลัก",
+        sfxCue: "Nocturnal Thai forest ambience, soft crickets, gentle night breeze rustling damp medicinal leaves, mysterious bamboo drone",
+        promptBase: "Atmospheric 35mm dark widescreen shot gliding low across a misty ancient Thai jungle floor at night, pale silver moonlight catching wild dark-leafed sacred medicinal herbs and gnarled forest roots glistening with cool night dew amidst swirling ground fog, mysterious dark documentary cinematography"
+      },
+      {
+        id: 8, act: 2, actName: "องก์ 2: สูตรลับหุงหมึกโบราณ", time: "1:10 - 1:20",
+        title: "พิธีเคี่ยวว่านกลางดึก",
+        voiceCue: "เข้มข้น ระทึกขวัญ ราวกำลังปรุงยาวิเศษ",
+        narration: "รากว่านและใบไม้ศักดิ์สิทธิ์จะถูกนำมาเคี่ยวด้วยไฟอ่อนกลางดึก พร้อมบริกรรมคาถากำกับตลอดเวลา จนได้น้ำว่านสีเข้มข้นส่งกลิ่นหอมลึกลับ",
+        sfxCue: "Low simmering herbal brew bubbling softly in black iron pan, crackling charcoal embers, hushed distant chanting",
+        promptBase: "Dramatic 35mm dark-cinema shot inside a shadowy rustic Thai temple hearth at night, a blackened cast-iron pan simmering dark glistening herbal liquid over glowing red charcoal embers, thick aromatic steam curling upward through warm firelight while a wooden ladle stirs slowly, raw moody realism"
+      },
+      {
+        id: 9, act: 2, actName: "องก์ 2: สูตรลับหุงหมึกโบราณ", time: "1:20 - 1:30",
+        title: "บดผสานมวลสารให้เป็นหนึ่งเดียว",
+        voiceCue: "หนักแน่น มีพลัง",
+        narration: "จากนั้นจึงนำผงเขม่า น้ำว่านเคี่ยว และผงพุทธคุณมาบดผสมรวมกันในครกหิน จนกลายเป็นหมึกสีดำขลับที่เปี่ยมด้วยความเชื่อและศรัทธา",
+        sfxCue: "Slow heavy circular grinding of wet black paste in stone mortar, faint metallic resonance, quiet crackling candle",
+        promptBase: "Macro 35mm close-up inside a dark stone mortar as a heavy pestle slowly grinds velvety black soot, dark amber herbal liquid, and fine sacred ash into a smooth glossy jet-black Sak Yant ink paste, warm flickering candlelight catching the wet sheen of the ink"
+      },
+      {
+        id: 10, act: 2, actName: "องก์ 2: สูตรลับหุงหมึกโบราณ", time: "1:30 - 1:40",
+        title: "ตำนานมวลสารต้องห้ามในอดีต",
+        voiceCue: "ลดเสียงลงเป็นกระซิบ เยือกเย็น ชวนขนลุก",
+        narration: "ในตำนานเก่าแก่บางสาย ยังเล่าลือถึงการผสมดีหมี ดีงู หรือผงมวลสารอาถรรพ์หายาก เพื่อให้หมึกนั้นมีฤทธิ์ดุดันและข่มขวัญศัตรู",
+        sfxCue: "Eerie glass bottle clink in shadow, cold draft whistling softly, ominous low string swell",
+        promptBase: "Suspenseful 35mm tracking shot gliding slowly past a row of dusty antique dark glass apothecary bottles, sealed clay jars, and tarnished brass vessels resting on a shadowy wooden shelf inside an ancient master's room, faint amber candlelight glinting off weathered glass amidst drifting dust and cobwebs"
+      },
+      {
+        id: 11, act: 2, actName: "องก์ 2: สูตรลับหุงหมึกโบราณ", time: "1:40 - 1:50",
+        title: "พิธีปลุกเสกหมึกครู",
+        voiceCue: "ขรึมขลัง ศักดิ์สิทธิ์ จริงจัง",
+        narration: "และขั้นตอนสุดท้ายที่ขาดไม่ได้ คือการโยงสายสิญจน์ปลุกเสกหมึกครูข้ามคืน เพื่ออัญเชิญบารมีครูบาอาจารย์ลงสู่หมึกทุกหยดก่อนเริ่มพิธีสัก",
+        sfxCue: "Deep rhythmic Pali chanting echoing softly in candlelit hall, gentle temple chime, steady melting wax crackle",
+        promptBase: "Solemn 35mm medium widescreen shot of the elderly white-robed Sak Yant master seated in deep meditation at night, holding a white sacred cotton Sai Sin thread looped around a central brass bowl of black ink surrounded by flickering beeswax candles and thick curling incense smoke, dramatic chiaroscuro lighting"
+      },
+
+      // ACT 3: ตำนานสักน้ำมันล่องหน (12-17)
+      {
+        id: 12, act: 3, actName: "องก์ 3: ตำนานสักน้ำมันล่องหน", time: "1:50 - 2:00",
+        title: "ขวดน้ำมันงาเสกสีทองอำพัน",
+        voiceCue: "เปลี่ยนอารมณ์ให้นุ่มลึก ลึกลับ ชวนหลงใหล",
+        narration: "แต่รู้ไหมว่า... ไม่ใช่ทุกคนที่อยากให้ใครเห็นรอยสักบนร่างกาย นั่นจึงเป็นที่มาของศาสตร์ลึกลับอีกแขนงหนึ่ง ที่เรียกว่า การสักน้ำมัน",
+        sfxCue: "Soft resonant glass clink, gentle liquid swirl inside bottle, mystical quiet ambient chime",
+        promptBase: "Extreme 35mm macro close-up of a translucent antique glass bottle filled with crystal-clear golden-amber consecrated herbal sesame oil resting on a dark wooden altar, warm flickering candlelight refracting through the golden liquid and illuminating tiny suspended dried herb flecks inside"
+      },
+      {
+        id: 13, act: 3, actName: "องก์ 3: ตำนานสักน้ำมันล่องหน", time: "2:00 - 2:10",
+        title: "ปลายเข็มที่จุ่มลงในความใสบริสุทธิ์",
+        voiceCue: "ช้า ชัด เยือกเย็น",
+        narration: "แทนที่จะจุ่มเข็มลงในหมึกสีดำ อาจารย์จะใช้ปลายเข็มสักจุ่มลงในน้ำมันงาเสกหรือน้ำมันว่านบริสุทธิ์ แล้วบรรจงแทงลงบนผิวหนังทีละอักขระ",
+        sfxCue: "Delicate liquid dip sound, single golden oil droplet clinging to metal tip, quiet tense silence",
+        promptBase: "Cinematic 35mm macro close-up of a sharpened traditional steel Khem Sak needle dipping into a small hammered brass cup filled with clear golden sesame oil instead of black ink, lifting out with a shimmering transparent golden droplet catching warm candlelight against deep obsidian darkness"
+      },
+      {
+        id: 14, act: 3, actName: "องก์ 3: ตำนานสักน้ำมันล่องหน", time: "2:10 - 2:20",
+        title: "รอยยันต์สีแดงจางที่ค่อยๆ เลือนหาย",
+        voiceCue: "กระชับ สมจริง ชวนจินตนาการ",
+        narration: "ในขณะลงเข็ม จะเห็นเพียงรอยแดงจางๆ เป็นรูปอักขระขอมและลวดลายยันต์ปรากฏขึ้นชั่วคราวบนแผ่นหลัง ไร้ซึ่งสีดำของหมึกแม้แต่หยดเดียว",
+        sfxCue: "Crisp rhythmic metallic tapping of Khem Sak needle, soft steady breathing, warm quiet candle ambience",
+        promptBase: "Visceral 35mm macro documentary shot of traditional hand-poked oil tattooing on a Thai man's clean bare shoulder blade in warm flickering candlelight, showing only faint raised rosy outlines of intricate sacred Khom geometry glistening with clear golden oil on realistic skin pores with zero black ink"
+      },
+      {
+        id: 15, act: 3, actName: "องก์ 3: ตำนานสักน้ำมันล่องหน", time: "2:20 - 2:30",
+        title: "เกราะล่องหนใต้ผิวหนังธรรมดา",
+        voiceCue: "ลึกลับ น่าพิศวง",
+        narration: "และเมื่อแผลหายสนิทในไม่กี่วัน ผิวหนังจะกลับมาเรียบเนียนเหมือนไม่เคยผ่านคมเข็มมาก่อน... เหลือเพียงรอยยันต์ล่องหนที่ซ่อนอยู่ใต้ผิวหนังตลอดไป",
+        sfxCue: "Soft eerie wind, quiet harmonic chime fading gently into silence",
+        promptBase: "Cinematic 35mm close-up of a smooth unmarked Thai man's bare shoulder and upper back illuminated by soft golden morning window light, completely clean natural skin with no visible ink marks yet conveying quiet hidden mystery, subtle dust motes floating in the warm beam"
+      },
+      {
+        id: 16, act: 3, actName: "องก์ 3: ตำนานสักน้ำมันล่องหน", time: "2:30 - 2:40",
+        title: "เหตุผลของคนยุคใหม่ที่เลือกสักน้ำมัน",
+        voiceCue: "นิ่ง สุขุม เชื่อมโยงกับชีวิตจริง",
+        narration: "นั่นจึงทำให้ข้าราชการ พนักงานออฟฟิศ ผู้หญิง และผู้ที่ต้องทำงานในสังคมยุคใหม่ นิยมสักน้ำมัน เพื่อพกพาความศรัทธาติดตัวโดยไม่มีใครรู้",
+        sfxCue: "Soft evening rain on Bangkok pavement, distant muted city traffic hum, steady calm footsteps",
+        promptBase: "Neo-noir 35mm widescreen shot of a composed Thai office professional in a crisp white dress shirt walking calmly along a rain-slicked Bangkok street at dusk, warm city lights reflecting on wet asphalt, subtle cinematic atmosphere showing ancient hidden faith walking unnoticed in modern life"
+      },
+      {
+        id: 17, act: 3, actName: "องก์ 3: ตำนานสักน้ำมันล่องหน", time: "2:40 - 2:50",
+        title: "ปรากฏการณ์รอยยันต์ผุดขึ้นในความมืด",
+        voiceCue: "ระทึกขวัญ กดดัน ชวนขนลุก",
+        narration: "แต่มีเรื่องเล่าขานกันว่า ในยามที่อารมณ์พุ่งพล่าน อากาศร้อนจัด หรือในคืนพิธีไหว้ครู รอยยันต์น้ำมันที่มองไม่เห็น... อาจผุดแดงขึ้นมาราวกับมีชีวิต",
+        sfxCue: "Deep tense heartbeat pulse, heavy breathing, distant rhythmic Pali chanting rising in dark temple",
+        promptBase: "Dramatic 35mm dark-cinema close-up of a bare-backed Thai practitioner sitting inside a candlelit temple hall at night, glistening sweat on his back as faint flushed outlines of an invisible oil Sak Yant subtly catch the flickering warm torchlight amidst thick swirling incense smoke, gripping eerie realism"
+      },
+
+      // ACT 4: สายขาว vs น้ำมันอาถรรพ์ (18-24)
+      {
+        id: 18, act: 4, actName: "องก์ 4: สายขาว vs น้ำมันอาถรรพ์", time: "2:50 - 3:00",
+        title: "น้ำมันว่านสายขาว: บริสุทธิ์และเมตตา",
+        voiceCue: "นุ่มนวล ชัดเจน เปี่ยมความศรัทธา",
+        narration: "ในสายพุทธคุณที่ถูกต้อง น้ำมันที่ใช้สักมักเป็นน้ำมันงาขาวบริสุทธิ์ แช่ว่านเมตตามหานิยม และผ่านการสวดเจริญพระพุทธมนต์เพื่อความเป็นสิริมงคล",
+        sfxCue: "Gentle serene temple bell, soft liquid shimmer, peaceful quiet candlelight ambience",
+        promptBase: "Serene 35mm macro close-up of a clean hammered brass bowl filled with pure pale-gold sesame oil infused with white jasmine petals and dried sacred Thai herbs, warm peaceful candlelight glowing softly across the wooden altar, crisp photorealistic documentary quality"
+      },
+      {
+        id: 19, act: 4, actName: "องก์ 4: สายขาว vs น้ำมันอาถรรพ์", time: "3:00 - 3:10",
+        title: "เงามืดแห่งตำนานน้ำมันอาถรรพ์",
+        voiceCue: "ลดเสียงต่ำ เยือกเย็น เข้าสู่โหมดหลอน",
+        narration: "ทว่าในอีกด้านมืดของไสยศาสตร์โบราณ กลับมีเรื่องเล่าชวนขนลุกถึง น้ำมันอาถรรพ์ หรือน้ำมันพราย ที่ถูกกล่าวขานว่าแรงและอันตรายที่สุด",
+        sfxCue: "Chilling midnight wind howling through ancient banyan branches, distant owl hoot, eerie low cello drone",
+        promptBase: "Haunting 35mm widescreen shot of a dark misty ancient banyan tree standing beside a weathered rural Thai shrine at midnight, thick silver fog rolling slowly across the damp earth under pale cold moonlight, unsettling folk-horror documentary mood"
+      },
+      {
+        id: 20, act: 4, actName: "องก์ 4: สายขาว vs น้ำมันอาถรรพ์", time: "3:10 - 3:20",
+        title: "ขวดอาถรรพ์ที่สายขาวห้ามเด็ดขาด",
+        voiceCue: "จริงจัง เตือนภัย เยือกเย็น",
+        narration: "น้ำมันสายมืดเหล่านี้ถูกห้ามเด็ดขาดในวัดและสำนักสายขาว เพราะเชื่อว่ามีแรงผูกมัดจากภูตพราย และอาจนำพาภัยร้ายย้อนกลับมาสู่ผู้ครอบครองได้",
+        sfxCue: "Tense low sub-bass throb, faint creaking wooden floorboard, eerie whispered wind",
+        promptBase: "Chilling 35mm close-up of an antique sealed dark amber glass phial wrapped tightly in faded crimson cloth and dusty sacred cotton cord resting alone in deep shadow on a dark weathered wooden table, a single distant candle casting long unsettling shadows"
+      },
+      {
+        id: 21, act: 4, actName: "องก์ 4: สายขาว vs น้ำมันอาถรรพ์", time: "3:20 - 3:30",
+        title: "คำเตือนเรื่องของปลอมและอันตรายต่อร่างกาย",
+        voiceCue: "หนักแน่น เตือนสติผู้ชมยุคใหม่",
+        narration: "ยิ่งในยุคปัจจุบันที่มีการแอบอ้างสูตรน้ำมันแปลกๆ มากมาย หากเผลอใช้น้ำมันที่ไม่ได้มาตรฐานหรือสกปรก แทนที่จะได้ของขลัง อาจเสี่ยงติดเชื้อรุนแรงถึงชีวิต",
+        sfxCue: "Cold tense ticking clock, muffled anxious breathing, unsettling low piano note",
+        promptBase: "Psychological thriller 35mm close-up of a hesitant person in a dimly lit shadowy room holding a small unlabeled dark glass vial in slightly trembling fingers, harsh moody side lighting casting stark shadows across the face, cautionary documentary realism"
+      },
+      {
+        id: 22, act: 4, actName: "องก์ 4: สายขาว vs น้ำมันอาถรรพ์", time: "3:30 - 3:40",
+        title: "ภูมิปัญญาและความสะอาดของอาจารย์ยุคใหม่",
+        voiceCue: "สุขุม น่าเชื่อถือ สมจริง",
+        narration: "อาจารย์สักยันต์ยุคใหม่จึงให้ความสำคัญทั้งพิธีกรรมดั้งเดิมและความสะอาดปลอดภัย เปลี่ยนหัวเข็มหรือฆ่าเชื้ออย่างเคร่งครัดเพื่อคุ้มครองศิษย์ทุกคน",
+        sfxCue: "Clean metallic clink of steel needle tip, crisp soft flame whoosh sterilizing metal, calm composed ambience",
+        promptBase: "Crisp 35mm documentary macro close-up of a traditional Sak Yant master carefully sterilizing and wiping a gleaming stainless-steel tattoo needle tip beside a clean blue spirit flame on a neat dark wooden tray, blending authentic ancient heritage with modern care and precision"
+      },
+      {
+        id: 23, act: 4, actName: "องก์ 4: สายขาว vs น้ำมันอาถรรพ์", time: "3:40 - 3:50",
+        title: "สักหมึก vs สักน้ำมัน อย่างไหนขลังกว่ากัน?",
+        voiceCue: "ตั้งคำถามชัดเจน หนักแน่น ชวนรอฟังคำตอบ",
+        narration: "แล้วคำถามที่คนสงสัยมากที่สุด... ระหว่าง สักหมึก กับ สักน้ำมัน แท้จริงแล้วอย่างไหนขลังและมีอานุภาพมากกว่ากัน?",
+        sfxCue: "Balanced dual resonant chimes, quiet flickering flame, suspenseful pause",
+        promptBase: "Symmetrical 35mm dark-cinema widescreen still life on an aged dark teak altar illuminated by warm candlelight: on the left sits a tarnished brass bowl of jet-black Sak Yant ink, and on the right sits a matching brass cup of crystal-clear golden sesame oil, wisps of white incense smoke curling gracefully between the two bowls"
+      },
+      {
+        id: 24, act: 4, actName: "องก์ 4: สายขาว vs น้ำมันอาถรรพ์", time: "3:50 - 4:00",
+        title: "คำตอบของครูบาอาจารย์",
+        voiceCue: "นิ่ง ลึก ทรงบารมี เหมือนคำสอนจากครู",
+        narration: "ครูบาอาจารย์ทุกยุคต่างตอบตรงกันว่า อานุภาพนั้นเท่าเทียมกันทุกประการ เพราะหมึกหรือน้ำมันเป็นเพียงสื่อนำจิต... แต่หัวใจที่แท้จริงคือศรัทธาและคาถาที่ปลุกเสก",
+        sfxCue: "Warm deep temple gong fading gently, calm quiet room tone, steady candle flame",
+        promptBase: "Dignified 35mm medium close-up of the elderly white-robed Sak Yant master seated in warm golden chiaroscuro candlelight, serene wise eyes looking calmly toward the glowing flame as gentle incense smoke drifts past his weathered face, profound peaceful authority"
+      },
+
+      // ACT 5: พลังที่ซึมลึกกว่าผิวหนัง (25-30)
+      {
+        id: 25, act: 5, actName: "องก์ 5: พลังที่ซึมลึกกว่าผิวหนัง", time: "4:00 - 4:10",
+        title: "ปิดทองคำเปลวประทับบารมี",
+        voiceCue: "ขรึมขลัง อบอุ่น และทรงพลัง",
+        narration: "เมื่อลงเข็มครบทุกอักขระและเป่าคาถาปิดท้าย ไม่ว่าจะเป็นหมึกสีดำหรือน้ำมันใส ครูจะประทับทองคำเปลวเพื่อเสริมสิริมงคลให้ครบสมบูรณ์",
+        sfxCue: "Delicate crinkle of real gold leaf paper, soft whispered Pali blessing, warm resonant chime",
+        promptBase: "Cinematic 35mm macro close-up in rich warm candlelight of the elderly master's weathered thumb gently pressing a delicate shimmering square of pure gold leaf onto a freshly completed Sak Yant on a disciple's bare back, golden light glinting off the foil amidst soft incense smoke"
+      },
+      {
+        id: 26, act: 5, actName: "องก์ 5: พลังที่ซึมลึกกว่าผิวหนัง", time: "4:10 - 4:20",
+        title: "สองหยดแห่งศรัทธา",
+        voiceCue: "นุ่มลึก กังวาน ราวบทกวี",
+        narration: "หนึ่งหยดสีดำที่ประกาศตัวตนอย่างองอาจ กับหนึ่งหยดสีทองที่ซ่อนเร้นอย่างเงียบเชียบ ต่างสืบสานภูมิปัญญาเดียวกันมายาวนานหลายศตวรรษ",
+        sfxCue: "Soft water-like harmonic note, gentle candle crackle, tranquil atmospheric pad",
+        promptBase: "Artistic 35mm extreme macro close-up on dark aged teakwood illuminated by warm candlelight: a single glossy jet-black ink droplet and a single translucent golden sesame oil droplet resting side by side, each reflecting the tiny bright inverted flame of a beeswax candle"
+      },
+      {
+        id: 27, act: 5, actName: "องก์ 5: พลังที่ซึมลึกกว่าผิวหนัง", time: "4:20 - 4:30",
+        title: "อารามโบราณริมสายน้ำยามรุ่งสาง",
+        voiceCue: "สงบ กว้างขวาง ยิ่งใหญ่",
+        narration: "จากอารามเก่าแก่ริมสายน้ำในอดีต สู่มือของครูบาอาจารย์ในยุคปัจจุบัน สูตรลับแห่งหมึกและน้ำมันยังคงถูกส่งต่อรุ่นสู่รุ่นอย่างไม่ขาดสาย",
+        sfxCue: "Gentle river water lapping at dawn, distant morning temple bell ringing softly across misty air",
+        promptBase: "Sweeping 35mm widescreen shot at early dawn of a serene ancient riverside Thai temple shrouded in cool golden morning mist, faint trails of white incense smoke drifting peacefully from the dark wooden pavilion out over the calm shimmering river water"
+      },
+      {
+        id: 28, act: 5, actName: "องก์ 5: พลังที่ซึมลึกกว่าผิวหนัง", time: "4:30 - 4:40",
+        title: "ศรัทธาที่เดินคู่กาลเวลา",
+        voiceCue: "อบอุ่น มีพลัง มองไปข้างหน้า",
+        narration: "ไม่ว่าโลกจะก้าวไปไกลแค่ไหน สักยันต์ก็ยังคงเป็นเครื่องยึดเหนี่ยวจิตใจ ที่เตือนให้ผู้คนตั้งมั่นในความดีและไม่ลืมรากเหง้าของตนเอง",
+        sfxCue: "Soft morning breeze through Bodhi tree leaves, distant peaceful birdsong, warm fading ambient swell",
+        promptBase: "Cinematic 35mm widescreen shot of modern Thai visitors walking peacefully through a sunlit misty ancient temple courtyard with traditional carved wooden gables in the background, warm golden dawn light filtering through ancient trees, poetic documentary closure"
+      },
+      {
+        id: 29, act: 5, actName: "องก์ 5: พลังที่ซึมลึกกว่าผิวหนัง", time: "4:40 - 4:50",
+        title: "เก็บรักษาเข็มครูและตำราลับ",
+        voiceCue: "นิ่ง สุขุม ปิดฉากอย่างสง่างาม",
+        narration: "เมื่อพิธีจบลง ถ้วยหมึกถูกปิดฝา เข็มครูถูกห่อเก็บไว้ในผ้าขาวอย่างเคารพ... ทิ้งไว้เพียงพลังศรัทธาที่ฝังลึกยิ่งกว่าชั้นผิวหนัง",
+        sfxCue: "Soft linen cloth folding gently over metal rod, muted brass lid closing, quiet lingering room tone",
+        promptBase: "Intimate 35mm close-up of weathered elderly hands respectfully wrapping a cleaned traditional steel Khem Sak tattoo rod inside a neat white cotton cloth and placing a brass lid over the ink bowl on a dark candlelit wooden altar"
+      },
+      {
+        id: 30, act: 5, actName: "องก์ 5: พลังที่ซึมลึกกว่าผิวหนัง", time: "4:50 - 5:00",
+        title: "คำถามสุดท้าย & ปฐมบท EP.5",
+        voiceCue: "กระซิบทุ้มลึก ชวนคอมเมนต์และปูทางตอนต่อไป",
+        narration: "แล้วคุณล่ะ... ถ้าเลือกได้ คุณจะเลือก สักหมึก ให้เห็นลายชัด หรือ สักน้ำมัน แบบล่องหน? คอมเมนต์บอกเรา และกดติดตามไว้ เพราะตอนหน้า เราจะพาไปเทียบ รอยสักอาถรรพ์ทั่วโลก ระหว่างสักยันต์ไทย ยากูซ่าญี่ปุ่น และนักรบเมารี!",
+        sfxCue: "Single crystal drop of golden oil falling into brass cup, deep final sub-bass hit, candle glow fading smoothly into darkness",
+        promptBase: "Haunting final 35mm macro widescreen shot in deep shadow, a single shimmering golden droplet of consecrated oil trembling at the gleaming tip of an iron Khem Sak needle poised above a candlelit brass cup, releasing smoothly into the golden oil below as the camera pulls slowly back into quiet darkness"
+      }
+    ];
+
+    let currentAspect = '16:9';
+    let currentActFilter = 'all';
+    const STORAGE_KEY = 'sak_yant_ep4_ink_oil_completed_scenes';
+    let completedScenes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    function getFormattedPrompt(scene) {
+      const framingSuffix = currentAspect === '16:9'
+        ? 'Cinematic 16:9 widescreen framing, photorealistic 35mm film grain, raw chiaroscuro realism, dark suspenseful thriller atmosphere.'
+        : 'Vertical 9:16 framing, photorealistic 35mm film grain, raw chiaroscuro realism, dark suspenseful thriller atmosphere.';
+      return `${scene.promptBase}. ${framingSuffix} Sound design: ${scene.sfxCue}. No dialogue, no narration, no spoken voice, no on-screen text, no subtitles, no watermarks.`;
+    }
+
+    function renderScenes() {
+      const container = document.getElementById('scenes-container');
+      container.innerHTML = '';
+
+      const filtered = currentActFilter === 'all'
+        ? scenesData
+        : scenesData.filter(s => String(s.act) === currentActFilter);
+
+      filtered.forEach(scene => {
+        const isDone = !!completedScenes[scene.id];
+        const fullPrompt = getFormattedPrompt(scene);
+
+        const card = document.createElement('article');
+        card.className = `rounded-2xl border transition-all duration-200 p-5 flex flex-col justify-between shadow-sm ${
+          isDone
+            ? 'bg-emerald-50/40 dark:bg-emerald-950/15 border-emerald-500/40'
+            : 'bg-white dark:bg-zinc-900/90 border-stone-200 dark:border-zinc-800 hover:border-red-500/40'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-red-600/15 text-red-700 dark:text-red-400 border border-red-600/30">
+                    ฉากที่ ${scene.id}
+                  </span>
+                  <span class="text-xs font-mono text-stone-500 dark:text-zinc-400">${scene.time}</span>
+                  <span class="text-[11px] text-stone-400 dark:text-zinc-500">• ${scene.actName}</span>
+                </div>
+                <h3 class="text-base font-bold text-stone-900 dark:text-white">${scene.title}</h3>
+              </div>
+              <button onclick="toggleDone(${scene.id})" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                isDone
+                  ? 'bg-emerald-600 text-white border-emerald-600'
+                  : 'bg-stone-100 dark:bg-zinc-800 text-stone-600 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-emerald-500'
+              }">
+                ${isDone ? '✓ เสร็จแล้ว' : 'ทำเครื่องหมายเสร็จ'}
+              </button>
+            </div>
+
+            <div class="mb-3 p-3.5 rounded-xl bg-stone-50 dark:bg-zinc-950/80 border border-stone-200/80 dark:border-zinc-800">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-semibold text-red-700 dark:text-red-400">🎙️ บทพากย์ไทย (Charon Thriller Voice)</span>
+                <span class="text-[11px] text-stone-500 dark:text-zinc-400 italic">${scene.voiceCue}</span>
+              </div>
+              <p class="text-sm text-stone-800 dark:text-zinc-100 leading-relaxed font-medium">"${scene.narration}"</p>
+            </div>
+
+            <div class="mb-3 px-3 py-2 rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-500/20 text-xs text-amber-900 dark:text-amber-300">
+              <span class="font-semibold">🔊 SFX / บรรยากาศ:</span> ${scene.sfxCue}
+            </div>
+
+            <div class="mb-4">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold text-stone-500 dark:text-zinc-400">
+                  🎬 Video Prompt (${currentAspect} Photorealistic Thriller)
+                </span>
+              </div>
+              <div class="prompt-box p-3 rounded-lg bg-zinc-900 text-zinc-200 dark:bg-black border border-zinc-800 font-mono text-xs leading-relaxed select-all">
+                ${fullPrompt}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-200/80 dark:border-zinc-800/80">
+            <button onclick="copyPrompt(${scene.id})" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-zinc-900 hover:bg-red-600 dark:bg-zinc-800 dark:hover:bg-red-600 text-white font-medium text-xs transition-colors">
+              <span>📋</span> คัดลอก Prompt ฉากที่ ${scene.id}
+            </button>
+            <button onclick="copyFullScene(${scene.id})" class="px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 dark:bg-zinc-800/60 dark:hover:bg-zinc-700 text-stone-700 dark:text-zinc-300 text-xs font-medium transition-colors" title="คัดลอกทั้งบทพากย์ โทนเสียง SFX และ Prompt">
+              คัดลอกทั้งฉาก
+            </button>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function setAspectRatio(ratio) {
+      currentAspect = ratio;
+      const btn9 = document.getElementById('btn-9-16');
+      const btn16 = document.getElementById('btn-16-9');
+
+      if (ratio === '9:16') {
+        btn9.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-red-600 text-white shadow-sm";
+        btn16.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white";
+      } else {
+        btn16.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all bg-red-600 text-white shadow-sm";
+        btn9.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-white";
+      }
+
+      renderScenes();
+      showToast(`เปลี่ยนสัดส่วนภาพเป็น ${ratio} แล้ว`);
+    }
+
+    function filterAct(act) {
+      currentActFilter = act;
+      document.querySelectorAll('.act-btn').forEach(btn => {
+        if (btn.dataset.act === act) {
+          btn.className = "act-btn px-3 py-1.5 rounded-full font-medium bg-red-600 text-white whitespace-nowrap";
+        } else {
+          btn.className = "act-btn px-3 py-1.5 rounded-full font-medium bg-white dark:bg-zinc-900 text-stone-600 dark:text-zinc-300 border border-stone-200 dark:border-zinc-700 hover:border-red-500 whitespace-nowrap";
+        }
+      });
+      renderScenes();
+    }
+
+    function toggleDone(id) {
+      if (completedScenes[id]) {
+        delete completedScenes[id];
+      } else {
+        completedScenes[id] = true;
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completedScenes));
+      renderScenes();
+    }
+
+    function updateProgress() {
+      const doneCount = Object.keys(completedScenes).length;
+      const total = scenesData.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById('progress-text').innerText = `${doneCount} / ${total} ฉาก`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณากด Ctrl+C');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyPrompt(id) {
+      const scene = scenesData.find(s => s.id === id);
+      if (!scene) return;
+      copyText(getFormattedPrompt(scene), `คัดลอก Prompt ฉากที่ ${id} (${currentAspect}) แล้ว`);
+    }
+
+    function copyFullScene(id) {
+      const scene = scenesData.find(s => s.id === id);
+      if (!scene) return;
+      const text = `ฉากที่ ${scene.id} (${scene.time}) - ${scene.title}
+โทนเสียง: ${scene.voiceCue}
+บทพากย์: "${scene.narration}"
+SFX: ${scene.sfxCue}
+Prompt (${currentAspect}): ${getFormattedPrompt(scene)}`;
+      copyText(text, `คัดลอกข้อมูลฉากที่ ${id} ครบชุดแล้ว`);
+    }
+
+    function copyAllNarration() {
+      const text = scenesData.map(s => {
+        return `[ฉากที่ ${s.id} | ${s.time} | ${s.voiceCue}]
+${s.narration}`;
+      }).join('\n\n');
+      copyText(text, 'คัดลอกบทพากย์ล้วนครบทั้ง 30 ฉาก (EP.4) แล้ว');
+    }
+
+    function copyAllPrompts() {
+      const allText = scenesData.map(s => {
+        return `=== ฉากที่ ${s.id} (${s.time}) : ${s.title} ===
+โทนเสียง: ${s.voiceCue}
+บทพากย์ไทย: "${s.narration}"
+SFX: ${s.sfxCue}
+Prompt (${currentAspect}): ${getFormattedPrompt(s)}
+`;
+      }).join('\n');
+      copyText(allText, `คัดลอกครบทั้ง 30 ฉาก (${currentAspect}) เรียบร้อยแล้ว`);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').innerText = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').innerText = isDark ? 'Light Mode' : 'Dark Mode';
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    renderScenes();
+  </script>
+</body>
+</html>
